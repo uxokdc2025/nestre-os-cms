@@ -102,16 +102,26 @@ export type HolidayCampaign = {
   footer: { tagline: string; areas: string }
 }
 
+/** True until the end of the offer's last day (America/New_York, 23:59:59).
+ *  Used to show holiday links elsewhere on the site only while the offer runs. */
+export function holidayOfferActive(campaign: Pick<HolidayCampaign, 'offerEndsOn'> = HOLIDAY_CAMPAIGN, now: Date = new Date()): boolean {
+  const end = Date.parse(`${campaign.offerEndsOn} 23:59:59 GMT-0500`)
+  return Number.isFinite(end) ? now.getTime() <= end : false
+}
+
 export function holidayDisclaimer(campaign: Pick<HolidayCampaign, 'offerEndsOn' | 'disclaimerRest'>): string {
   return `Offer ends ${campaign.offerEndsOn}. ${campaign.disclaimerRest}`
 }
 
+// Single source for the offer end date (disclaimer, meta description, and the
+// homepage / book-a-consultation links that stop showing after this date).
+const OFFER_ENDS_ON = 'January 1, 2027'
+
 export const HOLIDAY_CAMPAIGN: HolidayCampaign = {
   path: HOLIDAY_PATH,
   meta: {
-    title: 'NESTRE for the Holidays',
-    description:
-      'Experience NESTRE for yourself. Explore your initial consultation and personalized mind and brain fitness.',
+    title: 'NESTRE for the Holidays — Consultation Offer and Gift Cards',
+    description: `Buy a NESTRE consultation in Lake Nona or Winter Park and your first training session is on us, or give it as a gift card. Offer ends ${OFFER_ENDS_ON}.`,
   },
   bookingUrl: 'https://app.acuityscheduling.com/schedule.php?owner=23912005&appointmentType=100859077',
   ctaLabel: 'Book a consultation',
@@ -119,7 +129,7 @@ export const HOLIDAY_CAMPAIGN: HolidayCampaign = {
   giftLabel: 'Purchase as a Gift',
   orLabel: 'OR',
   phone: { display: '689-710-3260', tel: '6897103260' },
-  offerEndsOn: 'January 1, 2027',
+  offerEndsOn: OFFER_ENDS_ON,
   disclaimerRest:
     'Includes one 60-minute consultation and one 30-minute training session. Prices subject to change. Additional terms and eligibility restrictions may apply.',
   hero: {

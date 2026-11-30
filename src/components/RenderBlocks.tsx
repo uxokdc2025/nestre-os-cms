@@ -20,8 +20,19 @@ type CTA = { label?: string; href?: string | null; style?: string; survey?: stri
 
 const mediaUrl = (m: Media): string | null =>
   m && typeof m === 'object' && 'url' in m ? (m.url ?? null) : null
-const mediaAlt = (m: Media): string =>
-  m && typeof m === 'object' && 'alt' in m ? (m.alt ?? '') : ''
+// Alt text for CMS content photos whose media row has no alt yet, keyed by file
+// name. The CMS alt always wins when it is set. Decorative icons stay empty.
+const FALLBACK_ALT: Record<string, string> = {
+  'footer.png': 'A dancer mid-leap beside a NESTRE Mindset Profile ring showing Cerebral, Alpha and Prime',
+  'hiw-hero.png': 'An athlete wearing headphones pauses during a training session',
+  'see-your-brain.png': 'A woman wearing a sensor cap during a NESTRE cognitive performance data scan',
+}
+const mediaFile = (m: Media): string =>
+  m && typeof m === 'object' && 'url' in m ? ((m.url || '').split('/').pop() || '').split('?')[0] : ''
+const mediaAlt = (m: Media): string => {
+  const alt = m && typeof m === 'object' && 'alt' in m ? (m.alt ?? '') : ''
+  return alt.trim() ? alt : FALLBACK_ALT[mediaFile(m)] || ''
+}
 const isVideo = (url: string | null) => !!url && /\.(mp4|webm|mov)(\?|$)/i.test(url)
 
 /** Renders a media url as a muted looping video if it's a video, else an image. */
@@ -115,7 +126,7 @@ function FaqBlock({ block, region = 'default' }: { block: any; region?: Region }
   )
 }
 
-export function Block({ block, region }: { block: any; region?: Region }) {
+export function Block({ block, region, closingNote }: { block: any; region?: Region; closingNote?: React.ReactNode }) {
   switch (block.blockType) {
     case 'hero': {
       const isQuote = (block.subheading || '').trim().startsWith('—')
@@ -299,6 +310,7 @@ export function Block({ block, region }: { block: any; region?: Region }) {
           accentLine={block.accentLine}
           ctas={block.ctas}
           copyRight={block.copyRight ?? /bring the human/i.test(block.heading || '')}
+          note={closingNote}
         />
       ) : (
         <section className="sec navy closing">
@@ -307,6 +319,7 @@ export function Block({ block, region }: { block: any; region?: Region }) {
             {block.body && <p className="lead" style={{ color: 'rgba(255,255,255,.8)', fontSize: 22 }}>{block.body}</p>}
             {block.accentLine && <p className="eyebrow" style={{ marginTop: 22, letterSpacing: 0 }}>{block.accentLine}</p>}
             <Buttons ctas={block.ctas} />
+            {closingNote}
           </div>
         </section>
       )
@@ -450,7 +463,7 @@ export function Block({ block, region }: { block: any; region?: Region }) {
   }
 }
 
-export function RenderBlocks({ blocks, afterHero, region, suppressNextAnchor = false }: { blocks: any[]; afterHero?: React.ReactNode; region?: Region; suppressNextAnchor?: boolean }) {
+export function RenderBlocks({ blocks, afterHero, region, suppressNextAnchor = false, closingNote }: { blocks: any[]; afterHero?: React.ReactNode; region?: Region; suppressNextAnchor?: boolean; /** Extra line under the closing CTA buttons (e.g. a seasonal link). */ closingNote?: React.ReactNode }) {
   if (!blocks?.length) return null
   // data-block-idx tags each section so the AI Studio overlay can target it.
   // display:contents keeps the wrapper out of layout — blocks render unchanged.
@@ -459,7 +472,7 @@ export function RenderBlocks({ blocks, afterHero, region, suppressNextAnchor = f
       {blocks.map((b, i) => (
         <React.Fragment key={b.id || i}>
           <div data-block-idx={i} data-block-type={b.blockType} style={{ display: 'contents' }}>
-            <Block block={b} region={region} />
+            <Block block={b} region={region} closingNote={b.blockType === 'closingCta' ? closingNote : undefined} />
           </div>
           {i === 0 && !suppressNextAnchor && <div id="next" className="scroll-anchor" aria-hidden />}
           {i === 0 && afterHero}

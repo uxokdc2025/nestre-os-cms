@@ -37,6 +37,13 @@ const DEFAULT_BY_NAME: Record<string, LocationItem> = DEFAULTS.reduce(
   {} as Record<string, LocationItem>,
 )
 
+// Card address (pre-line) used when the CMS text has no street — matches the
+// Lake Nona card's "venue / street / city" layout on /neuro-labs.
+const STREET_BY_NAME: Record<string, string> = {
+  'winter park': 'Neurovations Clinic\n2200 Lee Rd\nWinter Park, FL 32789',
+}
+const NO_STREET = /contact the nestre team/i
+
 export function LocationsMap({
   eyebrow,
   heading,
@@ -53,6 +60,10 @@ export function LocationsMap({
   // this is why the home page renders the map but /neuro-labs (CMS data) did not.
   const locs = (items && items.length ? items : DEFAULTS).map((l) => {
     const d = DEFAULT_BY_NAME[(l.name || '').toLowerCase()]
+    // A CMS card still carrying the "contact the team for location details"
+    // placeholder shows the real street instead (same NAP as schema/homepage).
+    const street = STREET_BY_NAME[(l.name || '').toLowerCase()]
+    if (street && (!l.address || NO_STREET.test(l.address))) l = { ...l, address: street }
     return d ? { ...l, map: l.map || d.map, mapPos: l.mapPos || d.mapPos, image: l.image || d.image, viewHref: l.viewHref || d.viewHref, bookHref: l.bookHref || d.bookHref } : l
   })
   const [active, setActive] = useState(0)

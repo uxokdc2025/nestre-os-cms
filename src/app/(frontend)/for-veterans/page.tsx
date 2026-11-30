@@ -6,15 +6,18 @@ import styles from './veterans.module.css'
 const BOOK_HREF =
   'https://app.acuityscheduling.com/schedule.php?owner=23912005&appointmentType=100365539'
 
+// Meta only (not visible). No offer dates here: the Nov 2026 veterans offer
+// terms stay on the page until Chloe decides what replaces them.
+const DESCRIPTION =
+  'Thank you, veterans. A NESTRE initial consultation includes a 3-minute cognitive performance data scan, Mindset Profile, and 60 minutes with a NeuroTrainer.'
+
 export const metadata: Metadata = {
   title: { absolute: 'NESTRE for Veterans | Thank You, Veterans' },
-  description:
-    'To every veteran who served, and to every human, your cognitive future is not fixed. There is more for you.',
+  description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/for-veterans` },
   openGraph: {
     title: 'NESTRE for Veterans | Thank You, Veterans',
-    description:
-      'To every veteran who served, and to every human, your cognitive future is not fixed. There is more for you.',
+    description: DESCRIPTION,
     type: 'website',
     siteName: 'NESTRE',
     url: `${SITE_URL}/for-veterans`,
@@ -34,7 +37,7 @@ function BookLink({ children }: { children: React.ReactNode }) {
 export default function ForVeteransPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageGraphs('NESTRE for Veterans', '/for-veterans', 'To every veteran who served, and to every human, your cognitive future is not fixed. There is more for you.')) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageGraphs('NESTRE for Veterans', '/for-veterans', DESCRIPTION)) }} />
       <main id="main" data-page="for-veterans" className={styles.page}>
         <section className="hero veterans" aria-labelledby="veterans-hero-title">
           <div className="bg">
@@ -44,7 +47,7 @@ export default function ForVeteransPage() {
           <div className="wrap inner">
             <p className="eyebrow">NESTRE for Veterans</p>
             <h1 id="veterans-hero-title">
-              <span className="line">THANK YOU,</span>
+              <span className="line">THANK YOU,</span>{' '}
               <span className="line">VETERANS.</span>
             </h1>
             <div className="veterans-copy">

@@ -26,6 +26,7 @@ async function getItems(): Promise<NewsCard[]> {
       summary: n.summary || '',
       url: n.url || '',
       image: n.image?.url || '',
+      imageAlt: (n.image?.alt || '').trim() || n.title || '',
     }))
   } catch { return [] }
 }
