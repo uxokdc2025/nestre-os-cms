@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { consultSurveySrc, isConsultSurvey } from '@/lib/survey-widget'
+import { pushDataLayer } from '@/lib/data-layer'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -204,12 +205,31 @@ export function SurveyCtaButton({
       return
     }
     const iframe = iframeRef.current
+    // Analytics (GTM): quiz_open once per open, quiz_submit once per open when
+    // the quiz hands off to booking. The first iframe load is the quiz itself,
+    // so only a later load that lands on booking counts as a submit (a
+    // cross-origin quiz would otherwise look like "booking" on its first load).
+    pushDataLayer('quiz_open', { survey_id: surveyId })
+    let submitted = false
+    let loads = 0
+    const markSubmit = (via: string) => {
+      if (submitted) return
+      submitted = true
+      pushDataLayer('quiz_submit', { survey_id: surveyId, handoff: via })
+    }
     const onLoad = () => {
-      if (iframe && isBookingLocation(iframe)) setBookingStep(true)
+      loads += 1
+      if (iframe && isBookingLocation(iframe)) {
+        setBookingStep(true)
+        if (loads > 1) markSubmit('booking_iframe')
+      }
     }
     const onMsg = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return
-      if (e.data?.type === 'nestre-survey-booking') setBookingStep(true)
+      if (e.data?.type === 'nestre-survey-booking') {
+        setBookingStep(true)
+        markSubmit('survey_booking_message')
+      }
     }
     iframe?.addEventListener('load', onLoad)
     window.addEventListener('message', onMsg)
@@ -217,7 +237,7 @@ export function SurveyCtaButton({
       iframe?.removeEventListener('load', onLoad)
       window.removeEventListener('message', onMsg)
     }
-  }, [open])
+  }, [open, surveyId])
 
   // Hide the intro, then pin the booking iframe to the top of the modal body
   // so Next sits in the visible area without the user hunting for a scrollbar.

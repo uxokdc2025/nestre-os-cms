@@ -205,5 +205,6 @@ export function pageGraphs(name: string, path: string, description?: string) {
 export const META_DESCRIPTIONS: Record<string, string> = {
   '/': 'NESTRE turns cognitive performance data into personalized NeuroStrength Training, guided by a NeuroTrainer. Train with us in Lake Nona or Winter Park, Florida.',
   '/how-it-works': 'See how NESTRE works: capture your cognitive performance data, review it with a NeuroTrainer, then follow a NeuroStrength Training plan built for you.',
+  '/neuro-labs': 'Visit a NESTRE Neuro Lab: Lake Nona, inside Lake Nona Performance Club in Orlando, or Winter Park at Neurovations Clinic. Start with your initial consultation.',
   '/for-teams': 'NESTRE for Teams brings cognitive performance data and personalized NeuroStrength Training to your organization, with the human at the center of performance.',
 }

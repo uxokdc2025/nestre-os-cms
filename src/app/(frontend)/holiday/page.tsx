@@ -38,7 +38,7 @@ const SPARKLES: [number, number, number][] = [
 
 function Book({ className = 'nh-btn nh-booking', label = C.ctaLabel }: { className?: string; label?: string }) {
   return (
-    <a className={className} href={C.bookingUrl} target="_blank" rel="noopener noreferrer">
+    <a className={className} href={C.bookingUrl} data-cta="holiday_offer" target="_blank" rel="noopener noreferrer">
       {label}
     </a>
   )
@@ -47,11 +47,11 @@ function Book({ className = 'nh-btn nh-booking', label = C.ctaLabel }: { classNa
 function DualCtas({ className }: { className: string }) {
   return (
     <div className={className}>
-      <a className="nh-btn nh-booking" href={C.bookingUrl} target="_blank" rel="noopener noreferrer">
+      <a className="nh-btn nh-booking" href={C.bookingUrl} data-cta="holiday_offer" target="_blank" rel="noopener noreferrer">
         {C.ctaLabel}
       </a>
       <span className="nh-or">{C.orLabel}</span>
-      <a className="nh-btn nh-gift-button" href={C.giftUrl} target="_blank" rel="noopener noreferrer">
+      <a className="nh-btn nh-gift-button" href={C.giftUrl} data-cta="gift_card" target="_blank" rel="noopener noreferrer">
         {C.giftLabel}
       </a>
     </div>
@@ -64,7 +64,9 @@ function Lines({ text }: { text: string }) {
     <>
       {parts.map((p, i) => (
         <span key={i}>
-          {i > 0 && <br />}
+          {/* The space keeps crawlers/screen readers from joining the lines
+              ("youin"); it collapses at the line break so the layout is unchanged. */}
+          {i > 0 && <>{' '}<br /></>}
           {p.trim()}
         </span>
       ))}
@@ -77,6 +79,7 @@ function GoalCard({ title, image, clone }: { title: string; image: HolidayImage;
     <a
       className="nh-goal-card"
       href={C.bookingUrl}
+      data-cta="holiday_offer"
       target="_blank"
       rel="noopener noreferrer"
       aria-hidden={clone ? true : undefined}
@@ -230,7 +233,7 @@ export default function HolidayPage() {
                     <circle className="nh-profile-boundary" cx="114" cy="160" r="9" stroke="#e719cd" style={{ color: '#e719cd' }} />
                   </svg>
                   <div className="nh-ring-logo">
-                    <img src="/holiday/nestre-logo.png" alt="" width={1440} height={422} />
+                    <img src="/holiday/nestre-logo.png" alt="NESTRE" width={1440} height={422} />
                   </div>
                   <div className="nh-profile-scores">
                     <div className="nh-score-cerebral" style={{ '--profile': '#e719cd' } as CSSProperties}><strong data-target={p.cerebral}>{p.cerebral}%</strong><span>Cerebral</span></div>

@@ -8,6 +8,7 @@ import { Reveal } from '@/components/Reveal'
 import { ReadingReveal } from '@/components/ReadingReveal'
 import { siteGraph, faqGraph, pageTitle, SITE_URL, META_DESCRIPTIONS } from '@/lib/seo'
 import { getRegion } from '@/lib/geo-pricing'
+import { HolidayOfferNote } from '@/components/HolidayOfferNote'
 
 export const dynamic = 'force-dynamic'
 
@@ -72,7 +73,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()) }} />
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />}
       <main id="main" data-page={slugStr}>
-        <RenderBlocks blocks={layout} afterHero={afterHero} region={region} />
+        <RenderBlocks
+          blocks={layout}
+          afterHero={afterHero}
+          region={region}
+          closingNote={slugStr === 'home' || slugStr === 'book-a-consultation' ? <HolidayOfferNote /> : undefined}
+        />
       </main>
       {!studio && <Reveal />}
       {!studio && <ReadingReveal />}

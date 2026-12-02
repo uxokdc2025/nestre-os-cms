@@ -152,7 +152,7 @@ export function MindsetRing({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={p.image}
-                      alt={i === active ? p.imageAlt : ''}
+                      alt={p.imageAlt}
                       loading="lazy"
                       style={p.imagePos ? { objectPosition: p.imagePos } : undefined}
                     />

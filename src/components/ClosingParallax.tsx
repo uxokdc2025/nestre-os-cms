@@ -7,8 +7,8 @@ type CTA = { label?: string; href?: string | null; style?: string }
 
 // Scroll-driven closing: the framed image scales to full-bleed as you scroll,
 // a vignette darkens it, the copy rises from the bottom, then the footer reveals.
-export function ClosingParallax({ image, mobileImage, alt, heading, body, accentLine, ctas, copyRight }: {
-  image?: string; mobileImage?: string; alt?: string; heading?: string; body?: string; accentLine?: string; ctas?: CTA[]; copyRight?: boolean
+export function ClosingParallax({ image, mobileImage, alt, heading, body, accentLine, ctas, copyRight, note }: {
+  image?: string; mobileImage?: string; alt?: string; heading?: string; body?: string; accentLine?: string; ctas?: CTA[]; copyRight?: boolean; note?: React.ReactNode
 }) {
   const sectionRef = useRef<HTMLElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
@@ -84,6 +84,7 @@ export function ClosingParallax({ image, mobileImage, alt, heading, body, accent
                   })}
                 </div>
               )}
+              {note}
             </div>
           </div>
         </div>

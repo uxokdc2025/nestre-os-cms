@@ -14,6 +14,8 @@ export type NewsCard = {
   summary?: string
   url?: string
   image?: string
+  /** Media alt from the CMS, else the card title (the image illustrates that story). */
+  imageAlt?: string
 }
 
 const TABS = [
@@ -53,7 +55,7 @@ export function NewsFeed({ items }: { items: NewsCard[] }) {
           return (
             <a key={n.id} href={n.url || '#'} target={n.url?.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={`ncard${isEvent ? ' event' : ''}`}>
               <div className="ncard-media">
-                {n.image ? <img src={n.image} alt="" loading="lazy" /> : <div className="ncard-media-fallback" aria-hidden />}
+                {n.image ? <img src={n.image} alt={n.imageAlt || n.title || ''} loading="lazy" /> : <div className="ncard-media-fallback" aria-hidden />}
                 <span className={`ncard-badge${isEvent ? ' event' : ''}`}>{isEvent ? 'Event' : 'News'}</span>
               </div>
               <div className="ncard-body">
