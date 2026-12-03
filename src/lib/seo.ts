@@ -27,8 +27,11 @@ const CONTACT = { email: 'info@nestreperformance.com', phone: '+1-689-710-3260' 
 // across the web so answer engines connect these to the Organization.
 const APP_STORE_IOS = 'https://apps.apple.com/us/app/nestre-health-and-performance/id6443393462'
 const APP_STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.nestreapp.prod'
-const PODCAST_SPOTIFY = 'https://open.spotify.com/show/5rL7sOe1lvUmH814dzzbGp'
-const PODCAST_APPLE = 'https://podcasts.apple.com/us/podcast/better-mind/id1825077930'
+export const PODCAST_SPOTIFY = 'https://open.spotify.com/show/5rL7sOe1lvUmH814dzzbGp'
+export const PODCAST_APPLE = 'https://podcasts.apple.com/us/podcast/better-mind/id1825077930'
+export const PODCAST_YOUTUBE = 'https://www.youtube.com/@BetterMindPodcast'
+export const PODCAST_FEED = 'https://rss.buzzsprout.com/2514540.rss'
+export const podcastSeriesId = () => `${SITE_URL}/podcast#series`
 const OFFICIAL_SITE = 'https://nestreperformance.com'
 // The five profiles linked from the site footer.
 const SOCIAL = [
@@ -36,7 +39,7 @@ const SOCIAL = [
   'https://x.com/NESTREBetter',
   'https://www.facebook.com/NESTREBetter/',
   'https://www.linkedin.com/company/nestre',
-  'https://www.youtube.com/@BetterMindPodcast',
+  PODCAST_YOUTUBE,
 ]
 const SAME_AS = [OFFICIAL_SITE, APP_STORE_IOS, APP_STORE_ANDROID, PODCAST_SPOTIFY, PODCAST_APPLE, ...SOCIAL]
 
@@ -77,6 +80,9 @@ export function siteGraph() {
     },
     foundingDate: '2018',
     sameAs: SAME_AS,
+    // Connects the NESTRE entity to Better Mind for answer engines. The series
+    // node itself is defined on /podcast.
+    subjectOf: { '@id': podcastSeriesId() },
     founder: [
       { '@type': 'Person', name: 'Dr. Tommy Shavers' },
       { '@type': 'Person', name: 'Julius Thomas' },

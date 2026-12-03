@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { SITE_URL } from '@/lib/seo'
+import { podcastSitemapEntries } from '@/lib/podcast'
 
 export const dynamic = 'force-dynamic'
 
@@ -35,8 +36,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // A CMS page can share a slug with a standalone route (/help, /privacy, /terms),
     // so keep the first entry for each URL and drop the repeats.
     const seen = new Set<string>()
-    return [...cms, ...extra].filter((e) => (seen.has(e.url) ? false : (seen.add(e.url), true)))
+    return [...cms, ...extra, ...podcastSitemapEntries()].filter((e) => (seen.has(e.url) ? false : (seen.add(e.url), true)))
   } catch {
-    return [{ url: SITE_URL, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 }]
+    return [
+      { url: SITE_URL, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 1 },
+      ...podcastSitemapEntries(),
+    ]
   }
 }
