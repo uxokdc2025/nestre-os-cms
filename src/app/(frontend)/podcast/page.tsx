@@ -82,9 +82,9 @@ export default function PodcastPage() {
           </div>
         </section>
 
-        <section className={styles.band} aria-labelledby="latest-title">
+        <section className={`${styles.band} ${styles.navy}`} aria-labelledby="latest-title">
           <div className="wrap">
-            <p className="eyebrow">Latest episode</p>
+            <p className={styles.kicker}>Latest episode</p>
             <article className={styles.feature}>
               <Link
                 href={episodePath(latest)}
@@ -103,7 +103,7 @@ export default function PodcastPage() {
                 </h2>
                 {latest.guest ? <p className={styles.about}>With {latest.guest}</p> : null}
                 <p className={styles.about}>{latest.about}</p>
-                <Link className={`btn solid ${styles.listenBtn}`} href={episodePath(latest)}>
+                <Link className={`btn aqua ${styles.listenBtn}`} href={episodePath(latest)}>
                   Listen <ArrowIcon />
                 </Link>
               </div>
@@ -129,7 +129,7 @@ export default function PodcastPage() {
           <section
             key={season.id}
             id={season.id}
-            className={`${styles.band} ${styles.season}`}
+            className={`${styles.band} ${styles.navy} ${styles.season}`}
             aria-labelledby={`${season.id}-title`}
           >
             <div className="wrap">

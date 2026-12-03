@@ -92,31 +92,30 @@ export default async function EpisodePage({ params }: Props) {
               <li>Dr. Tommy Shavers and Chloe DeLuca</li>
               {ep.guest ? <li>With {ep.guest}</li> : null}
             </ul>
+            <div className={styles.player}>
+              {embed ? (
+                <div className={styles.frame}>
+                  <iframe
+                    src={embed}
+                    title={ep.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+              ) : audioEmbed ? (
+                <div className={styles.audioFrame}>
+                  <iframe src={audioEmbed} title={`Audio player for ${ep.title}`} loading="lazy" />
+                </div>
+              ) : (
+                <div className={styles.audioFrame}>
+                  <AudioPlayer src={ep.enclosure} title={ep.title} />
+                </div>
+              )}
+            </div>
           </div>
         </section>
-
-        <div className={`${styles.player} wrap`}>
-          {embed ? (
-            <div className={styles.frame}>
-              <iframe
-                src={embed}
-                title={ep.title}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          ) : audioEmbed ? (
-            <div className={styles.audioFrame}>
-              <iframe src={audioEmbed} title={`Audio player for ${ep.title}`} loading="lazy" />
-            </div>
-          ) : (
-            <div className={styles.audioFrame}>
-              <AudioPlayer src={ep.enclosure} title={ep.title} />
-            </div>
-          )}
-        </div>
 
         <div className="wrap">
           <div className={styles.columns}>

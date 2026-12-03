@@ -146,14 +146,26 @@
   display: grid;
   margin-top: 28px;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.navy .meta {
+  color: var(--aqua);
+}
+.navy .about {
+  color: rgba(255, 255, 255, 0.78);
+}
+.navy .featureCopy h2,
+.navy .card h3 {
+  color: #fff;
 }
 .featureMedia {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
   background: var(--navy);
 }
 .featureMedia img,
@@ -252,21 +264,20 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   color: inherit;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(8, 28, 38, 0.08);
 }
 .cardMedia {
   position: relative;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
+  border-radius: 16px;
   background: var(--navy);
 }
 .badge {
@@ -359,7 +370,7 @@
 .epHero {
   background: var(--navy);
   color: #fff;
-  padding: 118px 0 32px;
+  padding: 118px 0 56px;
 }
 .back {
   display: inline-flex;
@@ -393,7 +404,7 @@
   font-size: 14.5px;
 }
 .player {
-  padding: 22px 0 0;
+  margin-top: 32px;
 }
 .frame {
   position: relative;
