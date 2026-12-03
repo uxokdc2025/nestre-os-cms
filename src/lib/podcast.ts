@@ -520,7 +520,7 @@ export const FAQS = [
     q: 'What is the G.O.A.T. Series?',
     a: 'A season of Better Mind that looks inside the minds of world-class performers. The idea, as Dr. Shavers explains in the first G.O.A.T. episode, is that everyone has their own GOAT within them, and the goal is to become the best version of you.',
   },
-  { q: 'Are there transcripts?', a: 'Each episode page links to a transcript.' },
+  { q: 'What is on each episode page?', a: 'Each episode page has the full video, a summary, and listen links, with more resources coming.' },
 ]
 
 export const EDUCATION_NOTE = FAQS[2].a
