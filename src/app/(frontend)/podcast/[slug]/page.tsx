@@ -96,6 +96,7 @@ export default async function EpisodePage({ params }: Props) {
               {embed ? (
                 <div className={styles.frame}>
                   <iframe
+                    name="bettermind-player"
                     src={embed}
                     title={ep.title}
                     loading="lazy"
@@ -129,13 +130,34 @@ export default async function EpisodePage({ params }: Props) {
                 <PlatformLinks youtube={ep.youtubeId ? watchUrl(ep) : undefined} tone="light" />
                 {embed ? <AudioPlayer src={ep.enclosure} title={ep.title} /> : null}
               </section>
-              <section
-                className={`${styles.panel} ${styles.chapters}`}
-                aria-labelledby="chapters-heading"
-              >
-                <h2 id="chapters-heading">Chapters</h2>
-                <p>Chapters coming soon.</p>
-              </section>
+              {ep.chapters?.length ? (
+                <section
+                  className={`${styles.panel} ${styles.chapters}`}
+                  aria-labelledby="chapters-heading"
+                >
+                  <h2 id="chapters-heading">Chapters</h2>
+                  <ol>
+                    {ep.chapters.map((chapter) => (
+                      <li key={`${chapter.seconds}-${chapter.title}`}>
+                        {ep.youtubeId ? (
+                          <a
+                            href={`https://www.youtube-nocookie.com/embed/${ep.youtubeId}?rel=0&start=${chapter.seconds}`}
+                            target="bettermind-player"
+                          >
+                            <time>{chapter.time}</time>
+                            <span>{chapter.title}</span>
+                          </a>
+                        ) : (
+                          <span className={styles.chapterRow}>
+                            <time>{chapter.time}</time>
+                            <span>{chapter.title}</span>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ) : null}
             </aside>
           </div>
 

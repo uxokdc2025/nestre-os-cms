@@ -1,7 +1,6 @@
-// Better Mind, generated from the reviewed hub copy and the Buzzsprout RSS
-// show notes (show 2514540). Display titles follow the hub, so the Being Human
-// episodes use one naming on the site. YouTube calls the Dec 22 episode "Pt. 2"
-// and the Dec 8 episode "Pt. 1"; those match hub Part 2 and Part 1.
+// Better Mind, from the reviewed hub copy and the show's RSS notes (show 2514540).
+// The two Existing pages use the RSS title for that episode. Chapter lists come
+// from the feed's chapter timestamps.
 import type { MetadataRoute } from 'next'
 import {
   ORG_ID,
@@ -26,7 +25,7 @@ export const HUB_INTRO =
 
 export const HOSTS = 'Dr. Tommy Shavers and Chloe DeLuca'
 export const COVER = '/podcast/cover.jpg'
-export const COVER_ALT = 'The Better Mind podcast cover, with Dr. Tommy Shavers and Chloe Abbott.'
+export const COVER_ALT = 'The Better Mind podcast cover, with Dr. Tommy Shavers and Chloe DeLuca.'
 
 const HOST_ACTORS = [
   { '@type': 'Person' as const, name: 'Dr. Tommy Shavers' },
@@ -34,6 +33,8 @@ const HOST_ACTORS = [
 ]
 
 export type NoteBlock = { p: string } | { ul: string[] }
+
+export type Chapter = { time: string; seconds: number; title: string }
 
 export type PodcastEpisode = {
   slug: string
@@ -48,6 +49,7 @@ export type PodcastEpisode = {
   youtubeId: string | null
   enclosure: string
   notes: NoteBlock[]
+  chapters?: Chapter[]
 }
 
 export const EPISODES: PodcastEpisode[] = [
@@ -203,6 +205,11 @@ export const EPISODES: PodcastEpisode[] = [
         p: 'The G.O.A.T. Series provides our viewers a chance to “look under the hood” of world-class performers and walk away with insights you can actually apply to your own life. Lets Go!',
       },
     ],
+    chapters: [
+      { time: '0:00', seconds: 0, title: 'The Mind Of Sydney McLaughlin-Levrone with NESTRE' },
+      { time: '4:12', seconds: 252, title: "Chloe's shares friendship stories with Sydney" },
+      { time: '25:18', seconds: 1518, title: "Sydney's NESTRE Mindset Profile Overview" },
+    ],
   },
   {
     slug: 'epilogue-life-is-a-continuum',
@@ -242,14 +249,14 @@ export const EPISODES: PodcastEpisode[] = [
   },
   {
     slug: 'existing-the-concept-of-being-pt-1',
-    title: 'Existing: The Concept of Being, Pt. 1 (Part 2)',
+    title: 'Existing: The Concept of Being Pt.1',
     date: '2025-12-22',
     season: 1,
     episode: 10,
     durationSec: 2922,
     about: 'Identity and "why am I the way I am".',
     guest: null,
-    youtubeId: 'TAJHgg5ZkHQ',
+    youtubeId: 'MVrJYoP1Nyk',
     enclosure:
       'https://www.buzzsprout.com/2514540/episodes/18397448-existing-the-concept-of-being-pt-1.mp3',
     notes: [
@@ -273,14 +280,14 @@ export const EPISODES: PodcastEpisode[] = [
   },
   {
     slug: 'existing-the-concept-of-being',
-    title: 'Existing: The Concept of Being (Part 1)',
+    title: 'Existing: The Concept of Being',
     date: '2025-12-08',
     season: 1,
     episode: 9,
     durationSec: 1806,
     about: 'What it means to exist, and to be present on purpose.',
     guest: null,
-    youtubeId: 'MVrJYoP1Nyk',
+    youtubeId: 'TAJHgg5ZkHQ',
     enclosure:
       'https://www.buzzsprout.com/2514540/episodes/18314539-existing-the-concept-of-being.mp3',
     notes: [
@@ -337,7 +344,7 @@ export const EPISODES: PodcastEpisode[] = [
     notes: [
       { p: 'How well do you really know yourself — right now?' },
       {
-        p: 'In this episode of The Better Mind Podcast powered by NESTRE™, Dr. Tommy Shavers and Chloe Abbott talk about the power of self-awareness and why being honest about where you are is key to becoming who you’re meant to be. They explore how self-awareness shapes your relationships, mindset, and growth. You are more than able',
+        p: 'In this episode of The Better Mind Podcast powered by NESTRE™, Dr. Tommy Shavers and Chloe DeLuca talk about the power of self-awareness and why being honest about where you are is key to becoming who you’re meant to be. They explore how self-awareness shapes your relationships, mindset, and growth. You are more than able',
       },
       { p: 'Come curious, and leave reframed.' },
     ],
@@ -356,7 +363,7 @@ export const EPISODES: PodcastEpisode[] = [
       'https://www.buzzsprout.com/2514540/episodes/17905216-imposter-syndrome-reframed.mp3',
     notes: [
       {
-        p: 'On this episode of The Better Mind Podcast – powered by NESTRE™, Dr. Tommy Shavers and co-host Chloe Abbott take on one of the most common but rarely discussed challenges: imposter syndrome. Together, they break down where it comes from, why high achievers and everyday people alike experience it, and how reframing your perspective can transform self-doubt into confidence.',
+        p: 'On this episode of The Better Mind Podcast – powered by NESTRE™, Dr. Tommy Shavers and co-host Chloe DeLuca take on one of the most common but rarely discussed challenges: imposter syndrome. Together, they break down where it comes from, why high achievers and everyday people alike experience it, and how reframing your perspective can transform self-doubt into confidence.',
       },
     ],
   },
@@ -376,8 +383,26 @@ export const EPISODES: PodcastEpisode[] = [
         p: 'What does failure mean to you, and how often are you using this word to describe yourself or your efforts?',
       },
       {
-        p: 'Have you eve thought of failure being hard to achieve? In this episode, Chloe Abbott & Dr. Tommy Shavers discuss what failure really means and unpack how negative self-talk often starts with someone else’s words before it becomes our own. They break down why protecting your headspace matters, the importance of unlearning false narratives, and how to replace them with the truth about who you really are. If you still have breath in your lungs, you are far from over—and the only way you fail at becoming is if you quit. Come curious, and leave reframed!',
+        p: 'Have you eve thought of failure being hard to achieve? In this episode, Chloe DeLuca & Dr. Tommy Shavers discuss what failure really means and unpack how negative self-talk often starts with someone else’s words before it becomes our own. They break down why protecting your headspace matters, the importance of unlearning false narratives, and how to replace them with the truth about who you really are. If you still have breath in your lungs, you are far from over—and the only way you fail at becoming is if you quit. Come curious, and leave reframed!',
       },
+    ],
+    chapters: [
+      { time: '0:00', seconds: 0, title: 'Teaser' },
+      { time: '1:50', seconds: 110, title: 'What is failure to Dr.Tommy Shavers' },
+      { time: '4:10', seconds: 250, title: 'Failure is not a 0 sum game..' },
+      { time: '4:58', seconds: 298, title: 'What is Failure to Chloe DeLuca' },
+      { time: '7:46', seconds: 466, title: 'Your brain is the only entity that believes the story you tell it' },
+      { time: '10:28', seconds: 628, title: 'You only fail when you are no longer here' },
+      { time: '13:24', seconds: 804, title: 'Practical Language to use instead of failure' },
+      { time: '18:33', seconds: 1113, title: 'What narrative are you telling yourself?' },
+      { time: '18:43', seconds: 1123, title: 'Negative self talk..' },
+      { time: '21:55', seconds: 1315, title: 'Self Talk Works' },
+      { time: '23:30', seconds: 1410, title: 'Who is in your life to remind you of how amazing you are?' },
+      { time: '25:21', seconds: 1521, title: 'Its okay if your uncomfortable' },
+      { time: '28:52', seconds: 1732, title: 'You only fail when you quit' },
+      { time: '32:38', seconds: 1958, title: 'Chloe reflect on her decision making on The Voice NBC' },
+      { time: '35:26', seconds: 2126, title: "Don't Quit - Your not finished" },
+      { time: '38:22', seconds: 2302, title: 'Freedom in your thought life' },
     ],
   },
   {
@@ -396,6 +421,27 @@ export const EPISODES: PodcastEpisode[] = [
         p: 'What is an unbreakable mind? Can you train your mind to become unbreakable, or are you just born with it? In this episode, we answer these questions alongside our first guest on the podcast Dr. Vonda Wright—double–board-certified orthopedic sports surgeon and globally recognized longevity expert—who’s also been a NESTRE client and ambassador for training the mind like we train the body. We dive deep into what building an unbreakable mindset looks like, with the desire to equip you with tools and hope as you continue your journey to better! Come curious and leave reframed! Lets go!',
       },
     ],
+    chapters: [
+      { time: '0:00', seconds: 0, title: 'The Unbreakable Mindset' },
+      { time: '0:06', seconds: 6, title: 'Forshadowing' },
+      { time: '0:52', seconds: 52, title: 'Intro' },
+      { time: '0:58', seconds: 58, title: 'Tommy x Vonda How They Met' },
+      { time: '2:52', seconds: 172, title: 'Vonda x NESTRE Mindset Profile Test Results' },
+      { time: '4:29', seconds: 269, title: 'Not All Brains Are The Same' },
+      { time: '7:16', seconds: 436, title: 'Background on Vonda' },
+      { time: '8:55', seconds: 535, title: 'Surgeon Life is NOT Greys Anatomy' },
+      { time: '11:20', seconds: 680, title: 'Books Vonda has Written' },
+      { time: '15:27', seconds: 927, title: 'Unbreakable is a Mindset Pivot' },
+      { time: '17:50', seconds: 1070, title: '"Vonda Has Hands" - Tommy Shavers' },
+      { time: '20:12', seconds: 1212, title: 'Vonda Wright on Spartan Races' },
+      { time: '26:35', seconds: 1595, title: 'Menolesence' },
+      { time: '28:47', seconds: 1727, title: 'Your brain is the only entity that believes eves the story you tell it' },
+      { time: '43:11', seconds: 2591, title: 'Can you be the G.O.A.T at more than 1 thing?' },
+      { time: '47:09', seconds: 2829, title: 'Magic vs Mike vs Lebron' },
+      { time: '57:25', seconds: 3445, title: '400 m running hurts' },
+      { time: '59:58', seconds: 3598, title: 'Doing Hard things makes Life Easier' },
+      { time: '1:04:09', seconds: 3849, title: 'We are all Super Human Athletes' },
+    ],
   },
   {
     slug: 'create-your-recipe-for-success',
@@ -412,8 +458,22 @@ export const EPISODES: PodcastEpisode[] = [
     notes: [
       { p: 'Did you know that you have the power to shape your own success story?' },
       {
-        p: 'In this episode, Chloe Abbott and Dr. Tommy Shavers explore how storytelling, reflection, and intentional role modeling can help you identify the traits and values that matter most to you. Together, they discuss how to build your personal “recipe for success” by pulling inspiration from others and crafting a life that aligns with your purpose.',
+        p: 'In this episode, Chloe DeLuca and Dr. Tommy Shavers explore how storytelling, reflection, and intentional role modeling can help you identify the traits and values that matter most to you. Together, they discuss how to build your personal “recipe for success” by pulling inspiration from others and crafting a life that aligns with your purpose.',
       },
+    ],
+    chapters: [
+      { time: '0:00', seconds: 0, title: 'Intro' },
+      { time: '1:12', seconds: 72, title: '1 Reframe of The Week' },
+      { time: '2:15', seconds: 135, title: 'Carrying the Load of Others' },
+      { time: '7:15', seconds: 435, title: 'Breakdown of the game "Partners"' },
+      { time: '10:05', seconds: 605, title: 'Confidence in Sharing the Journey' },
+      { time: '11:34', seconds: 694, title: 'Corporate Burnout / Making Time for Family' },
+      { time: '12:22', seconds: 742, title: 'Create intentional Indicators' },
+      { time: '16:10', seconds: 970, title: 'Choosing the People in Your Life to Model After' },
+      { time: '16:14', seconds: 974, title: "Tommy's Family Story" },
+      { time: '17:28', seconds: 1048, title: 'How to Recognize Healthy Life Patterns in People' },
+      { time: '26:24', seconds: 1584, title: 'Who Is Your Mount Rushmore for Every Day Life' },
+      { time: '30:57', seconds: 1857, title: 'You Can Create Your Own Success Recipe' },
     ],
   },
   {
@@ -436,6 +496,12 @@ export const EPISODES: PodcastEpisode[] = [
         p: 'We talk about the neuroscience behind perspective, and how to stay anchored in the pursuit of better—even when life feels heavy. Whether you’re navigating a personal setback or just looking for practical tools to stay mentally strong, this episode will equip you to shift your mindset, stack your wins, and move forward with intention.',
       },
     ],
+    chapters: [
+      { time: '0:00', seconds: 0, title: 'Controlling Your Perspective' },
+      { time: '2:48', seconds: 168, title: 'NESTRE Mental Framing Method' },
+      { time: '4:04', seconds: 244, title: '"Focus on what you can Control" Reframed' },
+      { time: '6:22', seconds: 382, title: 'Controlling your inside world' },
+    ],
   },
   {
     slug: 'suffering-is-never-for-nothing',
@@ -453,11 +519,20 @@ export const EPISODES: PodcastEpisode[] = [
       { p: 'Let’s Talk About Suffering' },
       { p: 'Welcome to the very first episode of The Better Mind Podcast Powered by NESTRE —' },
       {
-        p: 'In this kickoff episode, we get to know more about founder & CEO of NESTRE Dr. Tommy Shavers & professional track and field athlete Chloe Abbott as they dive into a topic that most people avoid: suffering.',
+        p: 'In this kickoff episode, we get to know more about founder & CEO of NESTRE Dr. Tommy Shavers & professional track and field athlete Chloe DeLuca as they dive into a topic that most people avoid: suffering.',
       },
       {
         p: 'This is a raw, insightful conversation to kick things off — and a taste of what’s to come on The Better Mind Podcast.',
       },
+    ],
+    chapters: [
+      { time: '0:00', seconds: 0, title: 'Intro to Chloe & Dr. Tommy' },
+      { time: '3:12', seconds: 192, title: "Chloe's Personal Story" },
+      { time: '8:53', seconds: 533, title: 'Growing Through Suffering' },
+      { time: '10:00', seconds: 600, title: 'Identity vs Experience' },
+      { time: '13:47', seconds: 827, title: 'Losing Self in Suffering.' },
+      { time: '14:57', seconds: 897, title: 'We were created to suffer.' },
+      { time: '20:01', seconds: 1201, title: 'Who is Your Spotter in Life' },
     ],
   },
 ]
