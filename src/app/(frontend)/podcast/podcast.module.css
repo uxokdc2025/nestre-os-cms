@@ -370,7 +370,8 @@
 .epHero {
   background: var(--navy);
   color: #fff;
-  padding: 118px 0 56px;
+  /* 76px fixed nav, then ~32px of air. Tablet and desktop add ~64px. */
+  padding: 108px 0 56px;
 }
 .back {
   display: inline-flex;
@@ -387,17 +388,17 @@
 }
 .epHero h1 {
   max-width: 18em;
-  margin-top: 16px;
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  margin-top: 14px;
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.12;
 }
 .epMeta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
   color: rgba(255, 255, 255, 0.76);
@@ -512,7 +513,7 @@
   padding-top: 0;
 }
 .epKicker {
-  margin-top: 18px;
+  margin-top: 28px;
 }
 .epNum {
   white-space: nowrap;
@@ -571,6 +572,12 @@
 }
 
 @media (min-width: 720px) {
+  .epHero {
+    padding-top: 140px;
+  }
+  .player {
+    margin-top: 48px;
+  }
   .facts {
     grid-template-columns: 1fr 1fr;
     gap: 22px 28px;
