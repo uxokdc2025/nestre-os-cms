@@ -520,7 +520,9 @@
 .pager {
   display: grid;
   gap: 12px;
-  margin-bottom: 72px;
+  /* Padding, not margin: the footer is sticky under the page, and a collapsing
+     margin lets that dark band show through with the card sitting on it. */
+  padding-bottom: 48px;
 }
 .pagerSpacer {
   display: none;
@@ -530,7 +532,7 @@
   flex-direction: column;
   gap: 6px;
   min-height: 96px;
-  padding: 16px 18px;
+  padding: 22px 24px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -581,6 +583,7 @@
   }
   .pager {
     grid-template-columns: 1fr 1fr;
+    padding-bottom: 88px;
   }
   .pagerSpacer {
     display: block;
