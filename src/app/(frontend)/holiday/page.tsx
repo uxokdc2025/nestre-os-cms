@@ -44,6 +44,15 @@ function Book({ className = 'nh-btn nh-booking', label = C.ctaLabel }: { classNa
   )
 }
 
+function HeroShop() {
+  return (
+    <a className="nh-btn nh-shop" href={C.giftUrl} data-cta="gift_card" target="_blank" rel="noopener noreferrer">
+      {C.hero.ctaLabel}
+      <span className="nh-sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+
 function DualCtas({ className }: { className: string }) {
   return (
     <div className={className}>
@@ -129,7 +138,7 @@ export default function HolidayPage() {
           <div className="nh-reveal-item">
             <div className="nh-eyebrow" id="nh-occasion">{C.hero.eyebrow}</div>
             <h1 id="nh-headline"><Lines text={C.hero.headline} /></h1>
-            <p id="nh-intro">{C.hero.intro}</p>
+            {C.hero.intro ? <p id="nh-intro">{C.hero.intro}</p> : null}
             {C.hero.offer && (
               <div id="nh-campaignOffer">
                 <h2 className="nh-holiday-message">
@@ -139,7 +148,23 @@ export default function HolidayPage() {
                 </h2>
               </div>
             )}
-            <DualCtas className="nh-hero-actions" />
+            <div className="nh-hero-deal">
+              <p className="nh-hero-deal-label">{C.offer.label}</p>
+              <p className="nh-hero-deal-time">
+                <strong>{C.offer.duration}</strong>
+                <span>{C.offer.durationDetail}</span>
+              </p>
+              <p className="nh-hero-deal-price">
+                {C.offer.valueText ? (
+                  <s className="nh-hero-deal-was">
+                    <span className="nh-sr-only">Regular value </span>
+                    {C.offer.valueText}
+                  </s>
+                ) : null}
+                {C.offer.priceText ? <strong className="nh-hero-deal-pay">{C.offer.priceText}</strong> : null}
+              </p>
+            </div>
+            <HeroShop />
           </div>
           <figure>
             <img src={C.hero.image.src} width={C.hero.image.width} height={C.hero.image.height} alt={C.hero.image.alt} fetchPriority="high" style={C.hero.image.objectPosition ? { objectPosition: C.hero.image.objectPosition } : undefined} />
@@ -157,7 +182,14 @@ export default function HolidayPage() {
                   <br />
                   {C.offer.durationDetail}
                 </p>
-                {C.offer.valueText && <span><s>{C.offer.valueText}</s></span>}
+                {C.offer.valueText && (
+                  <span>
+                    <s>
+                      <span className="nh-sr-only">Regular value </span>
+                      {C.offer.valueText}
+                    </s>
+                  </span>
+                )}
                 <strong>{C.offer.priceText}</strong>
               </div>
               <Book />
