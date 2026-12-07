@@ -78,6 +78,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           afterHero={afterHero}
           region={region}
           closingNote={slugStr === 'home' || slugStr === 'book-a-consultation' ? <HolidayOfferNote /> : undefined}
+          seasonalHome={slugStr === 'home'}
         />
       </main>
       {!studio && <Reveal />}

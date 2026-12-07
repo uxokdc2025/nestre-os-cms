@@ -13,11 +13,8 @@
 //      for quote portraits) and point `src` at it.
 //   3. No offer this time? Set `hero.offer` to null and `offer.promo` / the
 //      price lines as needed; empty `promoCode` / `terms` lines are hidden.
-//   4. The hero has one button (`hero.ctaLabel`). It opens `giftUrl` — the
-//      holiday gift checkout — because this hero only renders on /holiday and
-//      must not link back to itself. "Book a consultation" elsewhere uses
-//      `bookingUrl`. The gift block's "Purchase as a Gift" button uses
-//      `giftUrl`. Both checkout links open in a new tab.
+//   4. "Book a consultation" buttons use `bookingUrl`. "Purchase as a Gift"
+//      buttons use `giftUrl`. Change each in one place. Both open in a new tab.
 //   5. The offer end date lives in `offerEndsOn` only — the disclaimer is
 //      built from that field. Change the date there, nowhere else.
 //   6. Ship it like any other change: staging → team review → production.
@@ -71,11 +68,6 @@ export type HolidayCampaign = {
     intro: string
     /** Offer lines under the intro. Set to null when there is no offer. */
     offer: { line: string; highlight: string } | null
-    /**
-     * The single hero button. Opens `giftUrl` (the holiday checkout), not
-     * /holiday — this hero is already that page.
-     */
-    ctaLabel: string
     image: HolidayImage
     /** Subtle gold sparkles over the hero photo. */
     sparkles: boolean
@@ -143,9 +135,9 @@ export const HOLIDAY_CAMPAIGN: HolidayCampaign = {
   hero: {
     eyebrow: 'NESTRE Holiday Offer',
     headline: 'More of you|in every season.',
-    intro: '',
-    offer: null,
-    ctaLabel: 'Click to Shop NESTRE Holidays',
+    intro:
+      'Invest in your mind and brain for the life you want to live — and the people you want to share it with.',
+    offer: { line: 'Buy one consultation.', highlight: 'Your first training session is on us.' },
     image: {
       src: '/holiday/nestre-happy-holidays.jpg',
       alt: 'NESTRE Happy Holidays card with a blue ribbon on a stone table',
