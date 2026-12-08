@@ -7,25 +7,19 @@ import {
   COVER,
   COVER_ALT,
   EPISODES,
+  EPISODES_PATH,
   FAQS,
+  HERO_POSTER,
+  HERO_VIDEO,
   HUB_DESCRIPTION,
-  HUB_INTRO,
   HUB_PATH,
   HUB_TITLE,
-  KEY_FACTS,
-  START_HERE,
-  episodePath,
-  formatDate,
-  formatDuration,
   hubGraph,
   jsonLd,
-  seasons,
-  thumbSrc,
 } from '@/lib/podcast'
 import { EpisodeCard, PlatformLinks } from './ui'
+import { EpisodeCarousel } from './EpisodeCarousel'
 import styles from './podcast.module.css'
-
-const latest = EPISODES[0]
 
 export const metadata: Metadata = {
   title: pageTitle(HUB_TITLE),
@@ -49,102 +43,70 @@ export default function PodcastPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteGraph())} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(hubGraph())} />
       <main id="main" className={styles.page}>
-        <section className={styles.hero} aria-labelledby="podcast-title">
+        <section className={`hero ${styles.videoHero}`} aria-labelledby="podcast-title">
+          <div className="bg">
+            <video
+              src={HERO_VIDEO}
+              poster={HERO_POSTER}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden
+            />
+          </div>
+          <div className="grad" />
+          <div className="wrap inner">
+            <h1 id="podcast-title">The Better Mind Podcast</h1>
+            <p className="subhead">Powered by NESTRE</p>
+            <PlatformLinks />
+          </div>
+          <a href="#next" className="hero-more hero-scroll" aria-label="Scroll to next section">
+            <span>Scroll</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
+        </section>
+
+        <section id="next" className={styles.intro} aria-label="About the podcast">
           <div className="wrap">
-            <div className={styles.heroGrid}>
-              <div>
-                <p className={styles.kicker}>The NESTRE podcast</p>
-                <h1 id="podcast-title">
-                  Better Mind,
-                  <span className={styles.accent}>the NESTRE podcast</span>
-                </h1>
-                <p className={styles.dek}>{HUB_INTRO}</p>
-                <PlatformLinks />
-              </div>
-              <div className={styles.coverWrap}>
-                <img
-                  className={styles.cover}
-                  src={COVER}
-                  alt={COVER_ALT}
-                  width={1600}
-                  height={1600}
-                />
-              </div>
+            <p className={styles.introText}>
+              The Better Mind Podcast was created to help people make better sense of their world
+              and their lived experiences.
+            </p>
+            <p className={styles.introTag}>Come curious, leave reframed.</p>
+          </div>
+        </section>
+
+        <section className={`${styles.band} ${styles.navy}`} aria-labelledby="episodes-title">
+          <div className="wrap">
+            <div className={styles.railHead}>
+              <h2 id="episodes-title">Our Episodes</h2>
+              <Link className={styles.viewAll} href={EPISODES_PATH}>
+                View All Episodes <ArrowIcon />
+              </Link>
             </div>
-            <dl className={styles.facts}>
-              {KEY_FACTS.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+            <EpisodeCarousel label="Better Mind episodes">
+              {EPISODES.map((ep) => (
+                <div key={ep.slug} className={styles.slide}>
+                  <EpisodeCard ep={ep} />
                 </div>
               ))}
-            </dl>
+            </EpisodeCarousel>
           </div>
         </section>
-
-        <section className={`${styles.band} ${styles.navy}`} aria-labelledby="latest-title">
-          <div className="wrap">
-            <p className={styles.kicker}>Latest episode</p>
-            <article className={styles.feature}>
-              <Link
-                href={episodePath(latest)}
-                className={styles.featureMedia}
-                aria-label={latest.title}
-              >
-                <img src={thumbSrc(latest)} alt="" width={1280} height={720} />
-              </Link>
-              <div className={styles.featureCopy}>
-                <p className={styles.meta}>
-                  Season {latest.season} · Episode {latest.episode} · {formatDate(latest.date)} ·{' '}
-                  {formatDuration(latest.durationSec)}
-                </p>
-                <h2 id="latest-title">
-                  <Link href={episodePath(latest)}>{latest.title}</Link>
-                </h2>
-                {latest.guest ? <p className={styles.about}>With {latest.guest}</p> : null}
-                <p className={styles.about}>{latest.about}</p>
-                <Link className={`btn aqua ${styles.listenBtn}`} href={episodePath(latest)}>
-                  Listen <ArrowIcon />
-                </Link>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className={`${styles.band} ${styles.navy}`} aria-labelledby="start-title">
-          <div className="wrap">
-            <h2 id="start-title">Start here</h2>
-            <div className={styles.startGrid}>
-              {START_HERE.map((item) => (
-                <Link key={item.href} href={item.href} className={styles.startCard}>
-                  <p className={styles.prompt}>{item.prompt}</p>
-                  <strong>{item.title}</strong>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {seasons().map((season) => (
-          <section
-            key={season.id}
-            id={season.id}
-            className={`${styles.band} ${styles.navy} ${styles.season}`}
-            aria-labelledby={`${season.id}-title`}
-          >
-            <div className="wrap">
-              <div className={styles.seasonHead}>
-                <h2 id={`${season.id}-title`}>{season.title}</h2>
-                {season.dek ? <p className={styles.lead}>{season.dek}</p> : null}
-              </div>
-              <div className={styles.grid}>
-                {season.episodes.map((ep) => (
-                  <EpisodeCard key={ep.slug} ep={ep} />
-                ))}
-              </div>
-            </div>
-          </section>
-        ))}
 
         <section className={styles.band} aria-label="About Better Mind">
           <div className="wrap">
