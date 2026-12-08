@@ -294,9 +294,9 @@ export const STORIES: Story[] = [
   },
   {
     photo: `${S}/chloe-abbott-optimized.webp`,
-    alt: 'Chloe Abbott',
+    alt: 'Chloe DeLuca',
     quote: '“NESTRE brain training is a real workout. Through a few days of my strength training sessions, I was able to unlock new paths of thought, which made my decision making clearer and more decisive. With NESTRE’s brain training, I am able to get insight on what’s going on inside my mind in real-time.”',
-    name: 'Chloe Abbott',
+    name: 'Chloe DeLuca',
     credits: ['Pro track athlete · Singer · University of Kentucky All-American'],
   },
   {
