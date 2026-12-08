@@ -26,6 +26,6 @@ export const GET_STARTED: Record<string, { location: string; bookUrl: string; su
   },
   '/lnpc-event-consultation-offer': {
     location: 'Lake Nona Performance Club',
-    bookUrl: 'https://app.acuityscheduling.com/schedule.php?owner=23912005&appointmentType=99094479',
+    bookUrl: 'https://app.acuityscheduling.com/schedule/1f29f701/?appointmentTypeIds[]=99094479',
   },
 }

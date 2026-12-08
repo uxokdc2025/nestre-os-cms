@@ -4,10 +4,9 @@ import { Reveal } from './Reveal'
 // Location scheduling page, rebuilt from the legacy WordPress pages on the NESTRE
 // design system — same section order, content and Acuity booking (owner 23912005),
 // kept at the original URLs so ads + scheduling keep working.
-const OWNER = '23912005'
 const PHONE_DISPLAY = '(689) 710-3260'
 const PHONE_HREF = 'tel:+16897103260'
-const cart = (id: string) => `https://app.acuityscheduling.com/catalog.php?owner=${OWNER}&action=addCart&clear=1&id=${id}`
+const cart = (id: string) => `https://app.acuityscheduling.com/catalog/1f29f701/?productId=${id}&clearCart=true`
 
 const PACKAGE_COPY: Record<string, string> = {
   'Better with Age': 'At NESTRE we strive to make getting older a part of getting better. If you want to age well then it’s time to add mental and cognitive activity to your physical activity. Better With Age training is designed for our aging performers to help strengthen mental and cognitive performance while building resiliency to help you experience aging the way it should be — better.',

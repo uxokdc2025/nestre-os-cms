@@ -10,6 +10,7 @@ import { consultCostAnswer, CONSULT_COST_TOKEN, type Region } from '@/lib/consul
 import { SurveyCtaButton } from './SurveyModal'
 import { ConsultFooterLink } from './ConsultFooterLink'
 import { LabSessions } from './LabSessions'
+import { HOLIDAY_PATH } from '@/lib/holiday-campaign'
 
 // Founder (Dr. Tommy Shavers) NESTRE Mindset Profile — shown in place of his photo
 // in the Our Story "A different view…" section.
@@ -126,7 +127,7 @@ function FaqBlock({ block, region = 'default' }: { block: any; region?: Region }
   )
 }
 
-export function Block({ block, region, closingNote }: { block: any; region?: Region; closingNote?: React.ReactNode }) {
+export function Block({ block, region, closingNote, seasonalOffer = false }: { block: any; region?: Region; closingNote?: React.ReactNode; /** Home hero only: holiday kicker and offer in place of the CMS eyebrow, subline, and buttons. */ seasonalOffer?: boolean }) {
   switch (block.blockType) {
     case 'hero': {
       const isQuote = (block.subheading || '').trim().startsWith('—')
@@ -147,11 +148,21 @@ export function Block({ block, region, closingNote }: { block: any; region?: Reg
           )}
           <div className="grad" />
           <div className="wrap inner">
-            {block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>}
+            {seasonalOffer ? (
+              <p className="eyebrow home-offer-kicker">NESTRE Holiday BOGO</p>
+            ) : (
+              block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>
+            )}
             <h1 style={{ marginTop: 16, whiteSpace: 'pre-line' }}>{isQuote ? `“${block.heading}”` : block.heading}</h1>
-            {block.subheading && <p className="subhead">{block.subheading}</p>}
-            {block.body && <p className="lead muted" style={{ color: 'rgba(255,255,255,.75)' }}>{block.body}</p>}
-            <Buttons ctas={block.ctas} />
+            {seasonalOffer ? (
+              <HomeHolidayOffer />
+            ) : (
+              <>
+                {block.subheading && <p className="subhead">{block.subheading}</p>}
+                {block.body && <p className="lead muted" style={{ color: 'rgba(255,255,255,.75)' }}>{block.body}</p>}
+                <Buttons ctas={block.ctas} />
+              </>
+            )}
           </div>
           <a href="#next" className="hero-more hero-scroll" aria-label="Scroll to next section">
             <span>Scroll</span>
@@ -463,21 +474,48 @@ export function Block({ block, region, closingNote }: { block: any; region?: Reg
   }
 }
 
-export function RenderBlocks({ blocks, afterHero, region, suppressNextAnchor = false, closingNote }: { blocks: any[]; afterHero?: React.ReactNode; region?: Region; suppressNextAnchor?: boolean; /** Extra line under the closing CTA buttons (e.g. a seasonal link). */ closingNote?: React.ReactNode }) {
+function HomeHolidayOffer() {
+  // Home hero only. Copy is fixed here so the holiday page keeps its own lines.
+  return (
+    <div className="home-offer">
+      <p className="home-offer-buy">Buy a NESTRE Consultation</p>
+      <p className="home-offer-onus">Your first training session is on us.</p>
+      <p className="home-offer-label">Consultation + first training session</p>
+      <p className="home-offer-detail">60-minute consultation + 30-minute training</p>
+      <p className="home-offer-price">
+        <s className="home-offer-was">
+          <span className="home-offer-sr">Regular value </span>
+          $675 value
+        </s>
+        <strong className="home-offer-pay">You pay $300</strong>
+      </p>
+      <Link className="btn gold" href={HOLIDAY_PATH} prefetch={false}>
+        Click to Shop NESTRE Holidays
+      </Link>
+    </div>
+  )
+}
+
+export function RenderBlocks({ blocks, afterHero, region, suppressNextAnchor = false, closingNote, seasonalHome = false }: { blocks: any[]; afterHero?: React.ReactNode; region?: Region; suppressNextAnchor?: boolean; /** Extra line under the closing CTA buttons (e.g. a seasonal link). */ closingNote?: React.ReactNode; /** Replace the home hero's subline and buttons with the holiday offer. */ seasonalHome?: boolean }) {
   if (!blocks?.length) return null
   // data-block-idx tags each section so the AI Studio overlay can target it.
   // display:contents keeps the wrapper out of layout — blocks render unchanged.
+  let heroSeen = false
   return (
     <>
-      {blocks.map((b, i) => (
+      {blocks.map((b, i) => {
+        const seasonalOffer = seasonalHome && b.blockType === 'hero' && !heroSeen
+        if (b.blockType === 'hero') heroSeen = true
+        return (
         <React.Fragment key={b.id || i}>
           <div data-block-idx={i} data-block-type={b.blockType} style={{ display: 'contents' }}>
-            <Block block={b} region={region} closingNote={b.blockType === 'closingCta' ? closingNote : undefined} />
+            <Block block={b} region={region} closingNote={b.blockType === 'closingCta' ? closingNote : undefined} seasonalOffer={seasonalOffer} />
           </div>
           {i === 0 && !suppressNextAnchor && <div id="next" className="scroll-anchor" aria-hidden />}
           {i === 0 && afterHero}
         </React.Fragment>
-      ))}
+        )
+      })}
     </>
   )
 }
