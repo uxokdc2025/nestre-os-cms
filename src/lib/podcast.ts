@@ -27,6 +27,14 @@ export const HOSTS = 'Dr. Tommy Shavers and Chloe DeLuca'
 export const COVER = '/podcast/cover.jpg'
 export const COVER_ALT = 'The Better Mind podcast cover, with Dr. Tommy Shavers and Chloe DeLuca.'
 
+// Hub hero: Chloe's podcast montage (Dec 8 drop), H.264 MP4 with no audio track
+// plus a poster cut from its first frame, the same way the ad persona films ship.
+export const HERO_VIDEO = '/podcast/hero/better-mind-montage.mp4'
+export const HERO_POSTER = '/podcast/hero/better-mind-montage.jpg'
+
+/** Every episode, grouped by season ("View All Episodes" on the hub). */
+export const EPISODES_PATH = '/podcast/episodes'
+
 const HOST_ACTORS = [
   { '@type': 'Person' as const, name: 'Dr. Tommy Shavers' },
   { '@type': 'Person' as const, name: 'Chloe DeLuca' },
@@ -566,7 +574,7 @@ export const START_HERE = [
   {
     prompt: 'Want to hear how champions think?',
     title: 'The G.O.A.T. Series',
-    href: '/podcast#goat',
+    href: '/podcast/episodes#goat',
   },
 ]
 
@@ -862,6 +870,12 @@ export function podcastSitemapEntries(): MetadataRoute.Sitemap {
       lastModified: latest ? new Date(`${latest}T12:00:00Z`) : new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
+    },
+    {
+      url: abs(EPISODES_PATH),
+      lastModified: latest ? new Date(`${latest}T12:00:00Z`) : new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.6,
     },
     ...EPISODES.map((ep) => ({
       url: abs(episodePath(ep)),

@@ -5,6 +5,7 @@ import { abs, ogFor, siteGraph } from '@/lib/seo'
 import {
   EDUCATION_NOTE,
   EPISODES,
+  EPISODES_PATH,
   buzzsproutPlayer,
   embedUrl,
   episodeDescription,
@@ -63,7 +64,7 @@ export default async function EpisodePage({ params }: Props) {
       <main id="main" className={styles.page}>
         <section className={styles.epHero}>
           <div className="wrap">
-            <Link href="/podcast" className={styles.back}>
+            <Link href={EPISODES_PATH} className={styles.back}>
               <svg
                 viewBox="0 0 24 24"
                 width="16"
