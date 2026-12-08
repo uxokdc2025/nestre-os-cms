@@ -484,35 +484,72 @@
   }
 }
 
-/* Hub hero: the site's global .hero (video .bg + .grad + .wrap.inner, scroll cue)
-   with the podcast's three platform pills under the title. */
+/* Hub hero: the site's global .hero (video .bg + .grad + .wrap.inner, scroll cue).
+   Round 2 (Chloe, Dec 8): title top left with "Powered by NESTRE" right under it
+   and the platform pills below; NESTRE's Instagram / YouTube / LinkedIn as the
+   footer's .socials circles at the top right. The shade now falls from the top
+   so the copy reads over any frame of the video. */
+.videoHero {
+  align-items: flex-start;
+}
+.videoHero :global(.grad) {
+  background:
+    linear-gradient(180deg, rgba(8, 28, 38, 0.9) 0%, rgba(8, 28, 38, 0.6) 38%, rgba(8, 28, 38, 0.12) 72%),
+    linear-gradient(90deg, rgba(8, 28, 38, 0.45), rgba(8, 28, 38, 0) 60%);
+}
+.heroTop {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 104px;
+  padding-bottom: 120px;
+}
+.heroCopy {
+  min-width: 0;
+}
 .videoHero h1 {
   max-width: 12ch;
 }
 .videoHero .platforms {
   margin-top: 32px;
 }
-/* The montage has guest name captions burned in at the left, mid-height. On
-   desktop the copy sits at the bottom of the hero (title on one line where it
-   fits) and the shade rises from the bottom, so those captions stay readable
-   above the title instead of running behind it. */
-@media (min-width: 980px) {
-  .videoHero {
-    align-items: flex-end;
+.heroSocials {
+  /* .socials (global) sets the circles; on phones they sit in their own row at
+     the top right, above the title */
+  order: -1;
+  align-self: flex-end;
+  margin: 0;
+}
+.heroSocials a {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+.heroSocials a:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+@media (min-width: 720px) {
+  .heroTop {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    padding-top: 148px;
   }
+  .heroSocials {
+    order: 0;
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+}
+@media (min-width: 980px) {
   .videoHero h1 {
     max-width: none;
     /* same 6.5rem cap as the site hero; scales a little sooner so the title stays on one line */
-    font-size: clamp(3rem, 7vw, 6.5rem);
-  }
-  .videoHero :global(.inner) {
-    padding-top: 160px;
-    padding-bottom: 92px;
-  }
-  .videoHero :global(.grad) {
-    background:
-      linear-gradient(0deg, rgba(8, 28, 38, 0.92) 0%, rgba(8, 28, 38, 0.55) 34%, rgba(8, 28, 38, 0.06) 62%),
-      linear-gradient(90deg, rgba(8, 28, 38, 0.35), rgba(8, 28, 38, 0) 55%);
+    font-size: clamp(3rem, 6.4vw, 6.5rem);
   }
 }
 
@@ -524,18 +561,23 @@
 }
 .introText {
   max-width: 30ch;
-  margin: 0;
+  margin: 0 auto;
+  text-align: center;
   font-size: clamp(1.7rem, 3vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
   text-wrap: balance;
 }
+/* "Come curious. Leave reframed." centered and a step up in size (round 2). */
 .introTag {
-  margin: 18px 0 0;
+  margin: 24px 0 0;
+  text-align: center;
   color: var(--aqua-ink);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 /* "Our Episodes" rail: heading with "View All Episodes" beside it, then the
@@ -600,5 +642,89 @@
 @media (prefers-reduced-motion: reduce) {
   .track {
     scroll-behavior: auto;
+  }
+}
+
+/* "Who hosts the Better Mind Podcast?": the two hosts as the light platform
+   pills, each opening that host's profile in a new tab. */
+.hosts {
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.hosts h2 {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+.hostList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hostList a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.hostList a:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+}
+.hostList a:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 3px;
+}
+
+/* NESTRE subscription (last section on the hub). The site's consult-field
+   inputs and aqua button on a white band, consent copy under the button. */
+.subscribe {
+  background: var(--white);
+}
+.subscribeGrid {
+  display: grid;
+  gap: 24px;
+}
+.subscribeForm {
+  max-width: 560px;
+}
+.subscribeForm :global(.btn) {
+  margin-top: 6px;
+}
+.subscribeForm :global(.consult-field input) {
+  background: var(--paper);
+}
+.consent {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.consent a {
+  color: var(--aqua-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.subscribeDone {
+  max-width: 560px;
+}
+@media (min-width: 980px) {
+  .subscribeGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 48px;
+    align-items: start;
   }
 }

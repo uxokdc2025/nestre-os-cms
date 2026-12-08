@@ -276,6 +276,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .nav.scrolled { background: linear-gradient(180deg, rgba(5,18,25,.98) 0%, rgba(5,18,25,.95) 65%, rgba(5,18,25,.82) 100%); box-shadow: 0 8px 28px rgba(0,0,0,.22); }
 /* Privacy (light page): solid navy header block instead of the fading scrim */
 .nav.nav-solid, .nav.nav-solid.scrolled { background: var(--navy); backdrop-filter: none; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.nav.nav-solid .nav-social { background: var(--navy); }
+/* Scroll social bar (SiteHeader): a slim strip hung under the fixed header row.
+   Hidden at the top of the page; slides out with the scrolled header scrim and
+   stays while scrolling. Same .socials circles as the footer, one size down. */
+.nav-social {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 1; height: 44px;
+  background: rgba(5,18,25,.92); border-top: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,.18); backdrop-filter: blur(2px);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.nav-social.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+.nav-social-inner { display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 100%; }
+.nav-social-h { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: rgba(255,255,255,.62); }
+.socials.nav-socials { margin: 0; gap: 8px; }
+.socials.nav-socials a { width: 32px; height: 32px; }
+.socials.nav-socials a:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .nav-social, .nav-social.show { transition: none; transform: none; } }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .nav-cta { white-space: nowrap; }
 .nav-cta .cta-short { display: none; }
