@@ -10,6 +10,8 @@ import {
   EPISODES_PATH,
   FAQS,
   HERO_POSTER,
+  HOST_LINKS,
+  NESTRE_ABOUT,
   HERO_VIDEO,
   HUB_DESCRIPTION,
   HUB_PATH,
@@ -19,6 +21,9 @@ import {
 } from '@/lib/podcast'
 import { EpisodeCard, PlatformLinks } from './ui'
 import { EpisodeCarousel } from './EpisodeCarousel'
+import { SubscribeForm } from './SubscribeForm'
+import { SocialIcon } from '@/components/SocialIcon'
+import { socialLinks } from '@/lib/socials'
 import styles from './podcast.module.css'
 
 export const metadata: Metadata = {
@@ -36,6 +41,9 @@ export const metadata: Metadata = {
     images: [COVER],
   },
 }
+
+// Hero social buttons, top right (Chloe, Dec 8): NESTRE's own profiles.
+const HERO_SOCIALS = socialLinks(['Instagram', 'YouTube', 'LinkedIn'])
 
 export default function PodcastPage() {
   return (
@@ -57,10 +65,21 @@ export default function PodcastPage() {
             />
           </div>
           <div className="grad" />
-          <div className="wrap inner">
-            <h1 id="podcast-title">The Better Mind Podcast</h1>
-            <p className="subhead">Powered by NESTRE</p>
-            <PlatformLinks />
+          <div className={`wrap inner ${styles.heroTop}`}>
+            <div className={styles.heroCopy}>
+              <h1 id="podcast-title">The Better Mind Podcast</h1>
+              <p className="subhead">Powered by NESTRE</p>
+              <PlatformLinks />
+            </div>
+            <ul className={`socials ${styles.heroSocials}`} aria-label="NESTRE on social media">
+              {HERO_SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                    <SocialIcon name={s.label} size={20} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <a href="#next" className="hero-more hero-scroll" aria-label="Scroll to next section">
             <span>Scroll</span>
@@ -86,7 +105,7 @@ export default function PodcastPage() {
               The Better Mind Podcast was created to help people make better sense of their world
               and their lived experiences.
             </p>
-            <p className={styles.introTag}>Come curious, leave reframed.</p>
+            <p className={styles.introTag}>Come curious. Leave reframed.</p>
           </div>
         </section>
 
@@ -118,15 +137,25 @@ export default function PodcastPage() {
                 </div>
               ))}
               <div>
-                <h2>How does the podcast connect to NESTRE?</h2>
+                <h2>{NESTRE_ABOUT.title}</h2>
                 <p>
-                  NESTRE trains cognitive performance. Better Mind is where the team talks about the
-                  mindset side of that work in plain language. If you want to understand how your
-                  own mind prefers to work, a{' '}
-                  <Link href="/book-a-consultation">NESTRE consultation</Link> is the place to
-                  start.
+                  {NESTRE_ABOUT.before}
+                  <Link href={NESTRE_ABOUT.href}>{NESTRE_ABOUT.linkText}</Link>
+                  {NESTRE_ABOUT.after}
                 </p>
               </div>
+            </div>
+            <div className={styles.hosts}>
+              <h2 id="hosts-title">Who hosts the Better Mind Podcast?</h2>
+              <ul className={styles.hostList} aria-labelledby="hosts-title">
+                {HOST_LINKS.map((h) => (
+                  <li key={h.name}>
+                    <a href={h.href} target="_blank" rel="noopener noreferrer">
+                      {h.name} <ArrowIcon />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -158,6 +187,15 @@ export default function PodcastPage() {
               <Link className="btn outline" href="/the-app">
                 Get the NESTRE app <ArrowIcon />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.band} ${styles.subscribe}`} aria-labelledby="subscribe-title">
+          <div className="wrap">
+            <div className={styles.subscribeGrid}>
+              <h2 id="subscribe-title">Subscribe to NESTRE</h2>
+              <SubscribeForm source={HUB_PATH} />
             </div>
           </div>
         </section>

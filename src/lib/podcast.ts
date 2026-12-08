@@ -578,17 +578,39 @@ export const START_HERE = [
   },
 ]
 
+// "About" trio under the episode rail: Chloe's copy, verbatim (Dec 8 round 2).
+// The third item links "NESTRE Consultation" to /neuro-labs (see page.tsx).
 export const ABOUT = [
   {
-    title: 'What is Better Mind about?',
-    body: "Each episode takes one idea people wrestle with, like failure, belonging or identity, and offers a different way to look at it. The hosts draw on Dr. Shavers's years working with athletes, coaches and teams, and on Chloe's life as a pro athlete and performer.",
+    title: 'What is the Better Mind Podcast about?',
+    body: 'The Better Mind Podcast is a resource to use to help make better sense of the world we live in every day. Through honest conversations and real lived experiences, host Dr. Tommy Shavers and co-host Chloe DeLuca explore ideas that shape how we see ourselves and our lives. Come curious. Leave reframed.',
   },
   {
     title: 'Who is the podcast for?',
-    body: 'Anyone who wants to think differently about everyday challenges: athletes, leaders and teams, veterans, students and parents.',
+    body: 'This podcast is for anyone who wants to learn something new and be challenged to think differently about everyday life. If you’re open to fresh perspectives, learning, and hearing ideas that will reshape the way you see the world, you’re in the right place.',
   },
 ]
 
+export const NESTRE_ABOUT = {
+  title: 'What is NESTRE Health & Performance?',
+  before:
+    'NESTRE Health & Performance is a NeuroStrength company that specializes in training and strengthening your mind and brain. If you want to learn more about how your mind and brain prefer to experience the world, a ',
+  linkText: 'NESTRE Consultation',
+  href: '/neuro-labs',
+  after: ' is the place to start.',
+}
+
+// "Who hosts the Better Mind Podcast?" (Chloe, Dec 8). Links exactly as she sent
+// them: Tommy's LinkedIn, and a Google share link for Chloe that opens her
+// Instagram profile.
+export const HOST_LINKS = [
+  { name: 'Dr. Tommy Shavers', href: 'https://www.linkedin.com/in/drtommyshavers/' },
+  { name: 'Chloe DeLuca', href: 'https://share.google/y3DgRrxw1mwy6oZ7A' },
+]
+
+// Hub FAQ. "Is Better Mind medical advice?" and "What is on each episode page?"
+// were removed from the hub on Chloe's request (Dec 8); the FAQPage JSON-LD in
+// hubGraph() is built from this list, so it follows.
 export const FAQS = [
   { q: 'Who hosts Better Mind?', a: 'NESTRE founder Dr. Tommy Shavers and Chloe DeLuca.' },
   {
@@ -596,17 +618,14 @@ export const FAQS = [
     a: 'On Apple Podcasts, Spotify and YouTube, or right here on each episode page.',
   },
   {
-    q: 'Is Better Mind medical advice?',
-    a: "No. Every episode is for education and mindset only. NESTRE doesn't diagnose or treat medical conditions.",
-  },
-  {
     q: 'What is the G.O.A.T. Series?',
     a: 'A season of Better Mind that looks inside the minds of world-class performers. The idea, as Dr. Shavers explains in the first G.O.A.T. episode, is that everyone has their own GOAT within them, and the goal is to become the best version of you.',
   },
-  { q: 'What is on each episode page?', a: 'Each episode page has the full video, a summary, and listen links, with more resources coming.' },
 ]
 
-export const EDUCATION_NOTE = FAQS[2].a
+/** The education-only note under each episode (unchanged; no longer a hub FAQ). */
+export const EDUCATION_NOTE =
+  "No. Every episode is for education and mindset only. NESTRE doesn't diagnose or treat medical conditions."
 
 const MONTHS = [
   'January',
