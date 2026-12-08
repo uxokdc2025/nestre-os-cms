@@ -1,0 +1,730 @@
+.page {
+  color: var(--ink);
+}
+.kicker {
+  margin: 0;
+  color: var(--aqua);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.platforms a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.platforms a:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+  color: var(--ink);
+}
+.platforms.light a {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--paper);
+}
+.platforms.light a:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+}
+.platforms svg {
+  flex: 0 0 auto;
+}
+
+.band {
+  padding: clamp(52px, 7vw, 88px) 0;
+}
+.band h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.lead {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.navy {
+  background: var(--navy);
+  color: #fff;
+}
+.navy .lead {
+  color: rgba(255, 255, 255, 0.75);
+}
+.navy .meta {
+  color: var(--aqua);
+}
+.navy .about {
+  color: rgba(255, 255, 255, 0.78);
+}
+.navy .card h3 {
+  color: #fff;
+}
+.cardMedia img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.meta {
+  margin: 0;
+  color: var(--aqua-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.about {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.season + .season {
+  padding-top: 0;
+}
+.seasonHead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+.cardMedia {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: var(--navy);
+}
+.badge {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--aqua);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 16px 16px 18px;
+}
+.card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.card .about {
+  font-size: 14.5px;
+}
+
+.aboutGrid {
+  display: grid;
+  gap: 28px;
+}
+.aboutGrid h2 {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+.aboutGrid p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.aboutGrid a {
+  color: var(--aqua-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq {
+  margin-top: 8px;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  cursor: pointer;
+  padding: 18px 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 3px;
+}
+.faq details p {
+  margin: 0 0 18px;
+  max-width: 68ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.cta h2 {
+  max-width: 12ch;
+}
+.cta .btns {
+  margin-top: 26px;
+}
+.cta .btn.outline {
+  color: #fff;
+}
+
+.epHero {
+  background: var(--navy);
+  color: #fff;
+  /* 76px fixed nav, then ~32px of air. Tablet and desktop add ~64px. */
+  padding: 108px 0 56px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aqua);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.back:hover {
+  color: #fff;
+}
+.epHero h1 {
+  max-width: 18em;
+  margin-top: 14px;
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.epMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14.5px;
+}
+.player {
+  margin-top: 32px;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 18px;
+}
+.frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.audioFrame {
+  background: var(--navy);
+  border-radius: 18px;
+  padding: 18px;
+}
+.audioFrame iframe {
+  width: 100%;
+  height: 200px;
+  border: 0;
+}
+.audioFrame audio,
+.panel audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.columns {
+  display: grid;
+  gap: 28px;
+  padding: 32px 0 72px;
+}
+.notes p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.notes ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+.notes li {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.panel h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.panel .platforms {
+  margin-top: 14px;
+}
+.chapters ol {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.chapters li {
+  border-top: 1px solid var(--line);
+}
+.chapters a,
+.chapterRow {
+  display: grid;
+  grid-template-columns: 4.6em 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  color: inherit;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.chapters time {
+  color: var(--aqua-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chapters a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tight {
+  padding-top: 0;
+}
+.epKicker {
+  margin-top: 28px;
+}
+.epNum {
+  white-space: nowrap;
+}
+.pager {
+  display: grid;
+  gap: 12px;
+  /* Padding, not margin: the footer is sticky under the page, and a collapsing
+     margin lets that dark band show through with the card sitting on it. */
+  padding-bottom: 48px;
+}
+.pagerSpacer {
+  display: none;
+}
+.pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+  padding: 22px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.pager a:hover {
+  border-color: var(--aqua-deep);
+  transform: translateY(-2px);
+}
+.pager span {
+  color: var(--aqua-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pager strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.next {
+  text-align: right;
+}
+
+.card:focus-visible,
+.platforms a:focus-visible,
+.back:focus-visible,
+.pager a:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .epHero {
+    padding-top: 140px;
+  }
+  .player {
+    margin-top: 48px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pager {
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 88px;
+  }
+  .pagerSpacer {
+    display: block;
+  }
+}
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .aboutGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.7fr);
+    align-items: start;
+    gap: 40px;
+  }
+  .side {
+    position: sticky;
+    top: 96px;
+  }
+}
+@media (max-width: 420px) {
+  .platforms {
+    flex-direction: column;
+  }
+  .platforms a {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+.pager a,
+.platforms a {
+    transition: none;
+  }
+  .card:hover,
+.pager a:hover {
+    transform: none;
+  }
+}
+
+/* Hub hero: the site's global .hero (video .bg + .grad + .wrap.inner, scroll cue).
+   Round 2 (Chloe, Dec 8): title top left with "Powered by NESTRE" right under it
+   and the platform pills below; NESTRE's Instagram / YouTube / LinkedIn as the
+   footer's .socials circles at the top right. The shade now falls from the top
+   so the copy reads over any frame of the video. */
+.videoHero {
+  align-items: flex-start;
+}
+.videoHero :global(.grad) {
+  background:
+    linear-gradient(180deg, rgba(8, 28, 38, 0.9) 0%, rgba(8, 28, 38, 0.6) 38%, rgba(8, 28, 38, 0.12) 72%),
+    linear-gradient(90deg, rgba(8, 28, 38, 0.45), rgba(8, 28, 38, 0) 60%);
+}
+.heroTop {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 104px;
+  padding-bottom: 120px;
+}
+.heroCopy {
+  min-width: 0;
+}
+.videoHero h1 {
+  max-width: 12ch;
+}
+.videoHero .platforms {
+  margin-top: 32px;
+}
+.heroSocials {
+  /* .socials (global) sets the circles; on phones they sit in their own row at
+     the top right, above the title */
+  order: -1;
+  align-self: flex-end;
+  margin: 0;
+}
+.heroSocials a {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+.heroSocials a:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+@media (min-width: 720px) {
+  .heroTop {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    padding-top: 148px;
+  }
+  .heroSocials {
+    order: 0;
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+}
+@media (min-width: 980px) {
+  .videoHero h1 {
+    max-width: none;
+    /* same 6.5rem cap as the site hero; scales a little sooner so the title stays on one line */
+    font-size: clamp(3rem, 6.4vw, 6.5rem);
+  }
+}
+
+/* Full-width white intro band directly under the hero. */
+.intro {
+  background: var(--white);
+  color: var(--ink);
+  padding: clamp(52px, 7vw, 88px) 0;
+}
+.introText {
+  max-width: 30ch;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+/* "Come curious. Leave reframed." centered and a step up in size (round 2). */
+.introTag {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--aqua-ink);
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* "Our Episodes" rail: heading with "View All Episodes" beside it, then the
+   site's carousel arrows (.rail-nav, above and right-aligned), then the track. */
+.railHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aqua);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.viewAll:hover {
+  color: #fff;
+}
+.viewAll:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.navy :global(.rail-arrow) {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+.track:focus {
+  outline: none;
+}
+.slide {
+  flex: 0 0 84%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 720px) {
+  .slide {
+    flex-basis: calc((100% - 20px) / 2.15);
+  }
+}
+@media (min-width: 980px) {
+  .slide {
+    flex-basis: calc((100% - 40px) / 3.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+}
+
+/* "Who hosts the Better Mind Podcast?": the two hosts as the light platform
+   pills, each opening that host's profile in a new tab. */
+.hosts {
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.hosts h2 {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+.hostList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hostList a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.hostList a:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+}
+.hostList a:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 3px;
+}
+
+/* NESTRE subscription (last section on the hub). The site's consult-field
+   inputs and aqua button on a white band, consent copy under the button. */
+.subscribe {
+  background: var(--white);
+}
+.subscribeGrid {
+  display: grid;
+  gap: 24px;
+}
+.subscribeForm {
+  max-width: 560px;
+}
+.subscribeForm :global(.btn) {
+  margin-top: 6px;
+}
+.subscribeForm :global(.consult-field input) {
+  background: var(--paper);
+}
+.consent {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.consent a {
+  color: var(--aqua-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.subscribeDone {
+  max-width: 560px;
+}
+@media (min-width: 980px) {
+  .subscribeGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 48px;
+    align-items: start;
+  }
+}

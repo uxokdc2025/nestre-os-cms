@@ -13,6 +13,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { News } from './collections/News'
+import { Subscribers } from './collections/Subscribers'
 import { globals } from './globals'
 
 const filename = fileURLToPath(import.meta.url)
@@ -39,7 +40,7 @@ export default buildConfig({
       providers: ['/components/admin/AdminAI'],
     },
   },
-  collections: [Users, Media, Pages, News],
+  collections: [Users, Media, Pages, News, Subscribers],
   globals,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

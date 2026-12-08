@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     pages: Page;
     news: News;
+    subscribers: Subscriber;
     'payload-mcp-api-keys': PayloadMcpApiKey;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -84,6 +85,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -599,6 +601,27 @@ export interface News {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  fullName: string;
+  email: string;
+  phone?: string | null;
+  /**
+   * Page the form was submitted from, e.g. /podcast
+   */
+  source?: string | null;
+  /**
+   * Consent copy shown with the form at the time of sign-up
+   */
+  consentText?: string | null;
+  consentAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * API keys control which collections, resources, tools, and prompts MCP clients can access
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -664,6 +687,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'news';
         value: number | News;
+      } | null)
+    | ({
+        relationTo: 'subscribers';
+        value: number | Subscriber;
       } | null)
     | ({
         relationTo: 'payload-mcp-api-keys';
@@ -1095,6 +1122,20 @@ export interface NewsSelect<T extends boolean = true> {
   url?: T;
   image?: T;
   published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  fullName?: T;
+  email?: T;
+  phone?: T;
+  source?: T;
+  consentText?: T;
+  consentAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

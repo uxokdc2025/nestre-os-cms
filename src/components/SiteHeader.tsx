@@ -9,6 +9,8 @@ import { ArrowIcon } from './ArrowIcon'
 import { GET_STARTED } from '@/lib/get-started'
 import { AD_LANDING } from '@/lib/ad-landing'
 import { HOLIDAY_PATH } from '@/lib/holiday-campaign'
+import { socialLinks } from '@/lib/socials'
+import { SocialIcon } from './SocialIcon'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Internal links use next/link for instant client-side nav (no reload/flash);
@@ -20,6 +22,10 @@ function A({ href, children, ...rest }: any) {
   // 500s that broke the very page you then clicked. Fetch on click instead.
   return isInternal(href) ? <Link href={href} prefetch={false} {...rest}>{children}</Link> : <a href={href || '#'} {...rest}>{children}</a>
 }
+
+// Scroll social bar: Instagram, TikTok and YouTube (Chloe, Dec 8). TikTok drops
+// out until lib/socials.ts has a URL for it.
+const BAR_SOCIALS = socialLinks(['Instagram', 'TikTok', 'YouTube'])
 
 export function SiteHeader({ items, cta, logoUrl }: { items: any[]; cta?: any; logoUrl?: string }) {
   const pathname = usePathname()
@@ -123,6 +129,23 @@ export function SiteHeader({ items, cta, logoUrl }: { items: any[]; cta?: any; l
           {cta?.label && <ConsultPopover label={cta.label} listenGlobal />}
         </div>
         {cta?.label && <ConsultPopover label={cta.label} className="btn aqua mobile-cta" wrapClassName="consult-mobile" />}
+      </div>
+
+      {/* Persistent social bar: slides out under the header once the page scrolls
+          and stays with it, so it never covers a hero at the top of the page. */}
+      <div className={`nav-social${scrolled && !open ? ' show' : ''}`} inert={!scrolled || open}>
+        <div className="wrap nav-social-inner">
+          <span className="nav-social-h">Follow NESTRE</span>
+          <ul className="socials nav-socials" aria-label="NESTRE on social media">
+            {BAR_SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                  <SocialIcon name={s.label} size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {open && (
