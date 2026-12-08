@@ -11,6 +11,7 @@ export type NavItem = { label?: string | null; href?: string | null }
 // does not.)
 export const CAMPAIGN_NAV: { label: string; href: string }[] = [
   { label: 'NESTRE Holidays', href: '/holiday' },
+  { label: 'Podcast', href: '/podcast' },
 ]
 
 // Hrefs that must never show up in the top nav strip, whatever the Payload `nav`
@@ -24,6 +25,7 @@ const FOOTER_ONLY = new Set(['/for-veterans'])
 // If that neighbor is missing, the item is appended.
 const AFTER_HREF: Record<string, string> = {
   '/holiday': '/for-teams',
+  '/podcast': '/our-story',
 }
 
 export function withCampaignNav(items: NavItem[] | null | undefined): NavItem[] {
