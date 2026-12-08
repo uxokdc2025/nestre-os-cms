@@ -4,7 +4,7 @@ import { ArrowIcon } from '@/components/ArrowIcon'
 import styles from './veterans.module.css'
 
 const BOOK_HREF =
-  'https://app.acuityscheduling.com/schedule.php?owner=23912005&appointmentType=100365539'
+  'https://app.acuityscheduling.com/schedule/1f29f701/?appointmentTypeIds[]=100365539'
 
 // Meta only (not visible). No offer dates here: the Nov 2026 veterans offer
 // terms stay on the page until Chloe decides what replaces them.

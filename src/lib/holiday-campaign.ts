@@ -123,7 +123,7 @@ export const HOLIDAY_CAMPAIGN: HolidayCampaign = {
     title: 'NESTRE for the Holidays — Consultation Offer and Gift Cards',
     description: `Buy a NESTRE consultation in Lake Nona or Winter Park and your first training session is on us, or give it as a gift card. Offer ends ${OFFER_ENDS_ON}.`,
   },
-  bookingUrl: 'https://app.acuityscheduling.com/schedule.php?owner=23912005&appointmentType=100859077',
+  bookingUrl: 'https://app.acuityscheduling.com/schedule/1f29f701/?appointmentTypeIds[]=100859077',
   ctaLabel: 'Book a consultation',
   giftUrl: 'https://app.acuityscheduling.com/catalog/1f29f701/?productId=2328855&clearCart=true',
   giftLabel: 'Purchase as a Gift',

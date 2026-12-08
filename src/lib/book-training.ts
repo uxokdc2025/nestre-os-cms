@@ -3,8 +3,8 @@
 // /neuro-labs) and by each location's schedule page. Keep the mapping here so the
 // cards, the schedule pages, and anywhere else can never drift apart.
 const BOOK_TRAINING_BY_NAME: Record<string, string> = {
-  'lake nona': 'https://app.acuityscheduling.com/catalog.php?owner=23912005&action=addCart&clear=1&id=2112997',
-  'winter park': 'https://app.acuityscheduling.com/catalog.php?owner=23912005&action=addCart&clear=1&id=2112998',
+  'lake nona': 'https://app.acuityscheduling.com/catalog/1f29f701/?productId=2112997&clearCart=true',
+  'winter park': 'https://app.acuityscheduling.com/catalog/1f29f701/?productId=2112998&clearCart=true',
 }
 
 // Match by the location's leading name token (handles "Lake Nona Performance Club",
