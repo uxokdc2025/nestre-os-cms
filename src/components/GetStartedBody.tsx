@@ -16,7 +16,7 @@ const IMG = '/legacy/getstarted'
 const LOGO_STRIP = '/legacy/logos/logos-color.png'
 const LOGO_ALT = 'Featured by Bleacher Report, Harvard Medical School, Bloomberg, Sports Illustrated, the U.S. Department of Veterans Affairs, and ESPN'
 
-export function GetStartedBody({ location, bookUrl, surveyId }: { location: string; bookUrl: string; surveyId?: string }) {
+export function GetStartedBody({ location, bookUrl, surveyId, priceNow = '$250', priceWas = '$300' }: { location: string; bookUrl: string; surveyId?: string; priceNow?: string; priceWas?: string }) {
 
   // Main booking CTA. When a surveyId is configured for the page, it opens a modal
   // embedding the LeadConnector survey; otherwise it links straight to Acuity.
@@ -73,7 +73,8 @@ export function GetStartedBody({ location, bookUrl, surveyId }: { location: stri
             recommendations for what to do next.
           </p>
           <div className="get-price">
-            <span className="get-price-now">$300</span>
+            <span className="get-price-now">{priceNow}</span>
+            <span className="get-price-was">Regularly {priceWas}</span>
           </div>
           <div className="btns">
             {bookCta()}
@@ -207,7 +208,8 @@ export function GetStartedBody({ location, bookUrl, surveyId }: { location: stri
           <h2 className="h2" style={{ color: '#fff', maxWidth: '22ch', marginInline: 'auto' }}>Understand where you are. Train your cognitive performance. Be Ready for More.</h2>
           <div className="get-offer">
             <p className="eyebrow" style={{ color: 'var(--aqua)' }}>Discover What Your Mind and Brain Data Can Tell You</p>
-            <div className="get-offer-price"><span className="now">$300</span></div>
+            <p className="muted" style={{ color: 'rgba(255,255,255,.72)', marginTop: 10 }}>Save $50 on your NESTRE consultation</p>
+            <div className="get-offer-price"><span className="was">Regular {priceWas}</span><span className="now">Now {priceNow}</span></div>
             <div className="btns" style={{ justifyContent: 'center', marginTop: 20 }}>
               {bookCta()}
               <a className="btn outline light" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
