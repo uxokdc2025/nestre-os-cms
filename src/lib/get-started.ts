@@ -9,7 +9,7 @@
 // Re-enable the quiz by setting `surveyId: CONSULT_SURVEY_ID` on each of them.
 // Event-offer pages keep their own Acuity links and do not opt in.
 export const CONSULT_SURVEY_ID = 'mv5AS1Oz0FlQ4bJPgMCV'
-export const GET_STARTED: Record<string, { location: string; bookUrl: string; surveyId?: string }> = {
+export const GET_STARTED: Record<string, { location: string; bookUrl: string; surveyId?: string; priceNow?: string; priceWas?: string }> = {
   '/get-started-at-neurovations': {
     location: 'Neurovations',
     bookUrl: 'https://app.acuityscheduling.com/schedule/1f29f701/appointment/96663987/calendar/12875091?appointmentTypeIds[]=96663987',
