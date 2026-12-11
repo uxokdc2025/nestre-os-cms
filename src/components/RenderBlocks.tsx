@@ -483,10 +483,6 @@ function HomeHolidayOffer() {
       <p className="home-offer-label">Consultation + first training session</p>
       <p className="home-offer-detail">60-minute consultation + 30-minute training</p>
       <p className="home-offer-price">
-        <s className="home-offer-was">
-          <span className="home-offer-sr">Regular value </span>
-          $675 value
-        </s>
         <strong className="home-offer-pay">You pay $300</strong>
       </p>
       <Link className="btn gold" href={HOLIDAY_PATH} prefetch={false}>

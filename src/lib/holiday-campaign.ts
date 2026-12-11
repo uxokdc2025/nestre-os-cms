@@ -77,7 +77,7 @@ export type HolidayCampaign = {
     label: string
     duration: string
     durationDetail: string
-    /** Struck-through value, e.g. "$675 value". Empty string hides it. */
+    /** Struck-through comparison. Empty string hides it. */
     valueText: string
     priceText: string
     title: string
@@ -151,7 +151,7 @@ export const HOLIDAY_CAMPAIGN: HolidayCampaign = {
     label: 'Consultation + first training session',
     duration: '90 minutes',
     durationDetail: '60-minute consultation + 30-minute training',
-    valueText: '$675 value',
+    valueText: '',
     priceText: 'You pay $300',
     title: 'Your personalized starting point',
     body: 'Understand more about how your mind works. Explore your cognitive strengths and discover where you can grow.',

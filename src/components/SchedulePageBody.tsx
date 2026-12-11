@@ -94,17 +94,6 @@ export function SchedulePageBody({ cfg }: { cfg: ScheduleConfig }) {
         </div>
       </section>
 
-      {/* Summer promo strip — sits below the consultation hero (matches WP order) */}
-      <section className="sec paper sched-promo-strip">
-        <div className="wrap" style={{ textAlign: 'center' }}>
-          <p className="eyebrow" style={{ color: 'var(--aqua-ink)' }}>Summer Promo</p>
-          <h2 className="h2" style={{ marginTop: 8 }}>$250 off our Jumpstart Training.</h2>
-          <div className="btns" style={{ justifyContent: 'center', marginTop: 18 }}>
-            <a className="btn aqua" href="#jumpstart">Learn more</a>
-          </div>
-        </div>
-      </section>
-
       {/* What to expect during your consultation */}
       {v.whatToExpect && (
         <section className="sec paper">
@@ -121,7 +110,7 @@ export function SchedulePageBody({ cfg }: { cfg: ScheduleConfig }) {
         <div className="wrap">
           <div className="promo-card">
             <p className="eyebrow" style={{ color: 'var(--aqua-ink)' }}>Summer 2026 · Jumpstart</p>
-            <h2 className="h2" style={{ marginTop: 12 }}>$250 OFF our Jumpstart Training.</h2>
+            <h2 className="h2" style={{ marginTop: 12 }}>Jumpstart Training.</h2>
             <p className="lead muted" style={{ marginTop: 12 }}>Use code <strong>JUMPSTART</strong> at checkout. <em>Consultation not included.</em></p>
             <p className="muted" style={{ marginTop: 8, fontWeight: 600, color: 'var(--ink)' }}>What you get:</p>
             <ul className="promo-list">
