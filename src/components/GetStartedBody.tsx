@@ -37,12 +37,12 @@ export function GetStartedBody({ location, bookUrl, surveyId, priceNow = '$250',
 
   const brings = [
     { icon: 'landing-page-personal-goals-icon.png', t: 'Your Personal Goals' },
-    { icon: 'landing-page-brain-scan-icon.png', t: 'Your 3-minute NESTRE Brain Scan' },
+    { icon: 'landing-page-brain-scan-icon.png', t: 'Your 3-minute cognitive performance data scan' },
     { icon: 'landing-page-mindset-profile-icon.png', t: 'Your NESTRE Mindset Profile' },
   ]
 
   const happens = [
-    { n: '1', icon: 'landing-page-what-happens-1-icon.png', t: 'Complete Your 3-Minute Brain Scan', b: 'Your NESTRE Brain Scan establishes a baseline for how your brain is performing today. This gives your Neuro-Strength Trainer a personalized starting point for identifying strengths, patterns, and opportunities for training.' },
+    { n: '1', icon: 'landing-page-what-happens-1-icon.png', t: 'Complete Your 3-Minute Cognitive Performance Data Scan', b: 'Your cognitive performance data scan establishes a baseline for how your brain is performing today. This gives your Neuro-Strength Trainer a personalized starting point for identifying strengths, patterns, and opportunities for training.' },
     { n: '2', icon: 'landing-page-what-happens-2-icon.png', t: 'Complete Your NESTRE Mindset Profile', b: 'Your NESTRE Mindset Profile helps your trainer better understand how your mind and brain process and respond to the world around you.' },
     { n: '3', icon: 'landing-page-what-happens-3-icon.png', t: 'Review Your Results One-on-One', b: 'Your Neuro-Strength Trainer brings the information together, explains your results, answers your questions, and identifies personalized opportunities for training.' },
     { n: '4', icon: 'landing-page-what-happens-4-icon-1.png', t: 'Receive Your Custom Training Report', b: 'You’ll leave with a custom training progress report and personalized recommendations for what to train next.' },
@@ -65,7 +65,7 @@ export function GetStartedBody({ location, bookUrl, surveyId, priceNow = '$250',
           <p className="eyebrow">Your Initial Consultation · {location}</p>
           <h1 className="h2" style={{ marginTop: 16, maxWidth: '18ch' }}>Understand How Your Mind and Brain Perform.</h1>
           <p className="lead" style={{ color: 'rgba(255,255,255,.82)', marginTop: 18, maxWidth: '58ch' }}>
-            During your 60-minute NESTRE Consultation, you’ll complete a 3-minute brain scan recording
+            During your 60-minute NESTRE Consultation, you’ll complete a 3-minute cognitive performance data scan recording
             and the NESTRE Mindset Profile, then review your results one-on-one with a Neuro-Strength Trainer.
           </p>
           <p className="lead" style={{ color: 'rgba(255,255,255,.7)', marginTop: 12, maxWidth: '58ch' }}>

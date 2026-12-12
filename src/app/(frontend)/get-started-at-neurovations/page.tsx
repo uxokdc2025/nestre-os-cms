@@ -4,7 +4,7 @@ import { GetStartedBody } from '@/components/GetStartedBody'
 import { GET_STARTED } from '@/lib/get-started'
 
 const DESCRIPTION =
-  'A 60-minute NESTRE consultation at Neurovations: 3-minute brain scan, Mindset Profile, and a one-on-one results review.'
+  'A 60-minute NESTRE consultation at Neurovations: 3-minute cognitive performance data scan, Mindset Profile, and a one-on-one results review.'
 
 export const metadata: Metadata = {
   title: pageTitle('Get Started at Neurovations | NESTRE Performance'),
